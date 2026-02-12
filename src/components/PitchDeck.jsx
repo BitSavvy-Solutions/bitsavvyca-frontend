@@ -14,9 +14,9 @@ const SLIDES = [
     { Component: Slide1, title: "Intro" },
     { Component: Slide2, title: "The Problem" },
     { Component: Slide3, title: "The Solution" },
-    { Component: Slide4, title: "Competition" },
-    { Component: Slide5, title: "Traction" },       // Metrics
     { Component: Slide6, title: "Business Model" }, // Revenue & State
+    { Component: Slide4, title: "Competition" },
+    { Component: Slide5, title: "Current State" },       // Metrics
     { Component: Slide7, title: "Roadmap" },
     { Component: Slide8, title: "The Vision" }
   ];
