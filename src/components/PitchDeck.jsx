@@ -6,19 +6,20 @@ import Slide2 from './slides/Slide_Problem';
 import Slide3 from './slides/Slide_Solution';
 import Slide4 from './slides/Slide_Competition';
 import Slide5 from './slides/Slide_Traction'; 
-import Slide6 from './slides/Slide_Milestones';
-import Slide7 from './slides/Slide_Vision';
-
+import Slide6 from './slides/Slide_BusinessModel'; // Import the new slide
+import Slide7 from './slides/Slide_Milestones';
+import Slide8 from './slides/Slide_Vision';
 // Define slides with their titles for the navigation buttons
 const SLIDES = [
-  { Component: Slide1, title: "Intro" },
-  { Component: Slide2, title: "The Problem" },
-  { Component: Slide3, title: "The Solution" },
-  { Component: Slide4, title: "Competition" },
-  { Component: Slide5, title: "Traction" },
-  { Component: Slide6, title: "Roadmap" },
-  { Component: Slide7, title: "The Vision" }
-];
+    { Component: Slide1, title: "Intro" },
+    { Component: Slide2, title: "The Problem" },
+    { Component: Slide3, title: "The Solution" },
+    { Component: Slide4, title: "Competition" },
+    { Component: Slide5, title: "Traction" },       // Metrics
+    { Component: Slide6, title: "Business Model" }, // Revenue & State
+    { Component: Slide7, title: "Roadmap" },
+    { Component: Slide8, title: "The Vision" }
+  ];
 
 export default function PitchDeck() {
   const [currentIndex, setCurrentIndex] = useState(0);
