@@ -2,7 +2,7 @@ import SlideLayout from '../SlideLayout';
 
 export default function Slide8_Vision(props) {
   return (
-    <SlideLayout title="The Vision" subtitle="The Open Source Intelligence Exchange Network" {...props}>
+    <SlideLayout title="Our Vision" subtitle="The Open Source, Intelligence Exchange Network" {...props}>
       <div style={{ 
         display: 'flex', 
         flexDirection: 'column', 
@@ -57,9 +57,7 @@ export default function Slide8_Vision(props) {
           </button>
         </a>
 
-        <div style={{ marginTop: 'auto', fontSize: '0.9rem', color: '#444' }}>
-          bitsavvy.ca
-        </div>
+ 
 
       </div>
     </SlideLayout>
