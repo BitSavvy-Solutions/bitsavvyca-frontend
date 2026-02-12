@@ -1,16 +1,17 @@
 import React from 'react';
-import Logo from './Logo'; // Import the component
+import Logo from './Logo';
 
 const SlideLayout = ({ title, subtitle, children, slideNum, totalSlides }) => {
   return (
     <div className="slide-container">
       {/* Header */}
       <div className="slide-header">
-        {/* Use the Logo Component here */}
         <Logo size="small" />
         
         <div className="slide-meta">
-          <span className="slide-counter">{slideNum} / {totalSlides}</span>
+          <span style={{ color: '#666', fontFamily: 'monospace' }}>
+            {slideNum} / {totalSlides}
+          </span>
         </div>
       </div>
 

@@ -1,12 +1,71 @@
-#root {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Dark Theme Variables */
+  --bg-color: #0d0d0d;       
+  --card-bg: #161616;        
+  --text-primary: #ededed;   
+  --text-secondary: #888888; 
+  --accent-color: #3b82f6;   
+  --border-color: #333333;
+
+  color-scheme: dark;
+  color: var(--text-primary);
+  background-color: var(--bg-color);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Landing Page Styles */
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+button {
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  padding: 0.6em 1.2em;
+  font-size: 0.9em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover {
+  border-color: var(--accent-color);
+  color: white;
+}
+
+#root {
+  width: 100%;
+  /* Allow full width for the 3-column layout */
+  max-width: 100%; 
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* --- LANDING PAGE --- */
 .landing-container {
   display: flex;
   flex-direction: column;
@@ -30,58 +89,212 @@
   margin-bottom: 3rem;
 }
 
-/* Pitch Deck Styles */
-.deck-container {
-  text-align: left;
-  background: var(--card-bg);
+/* --- PITCH DECK LAYOUT (Grid System) --- */
+.pitch-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1600px; /* Wide container to fit side cards */
+  margin: 0 auto;
+  min-height: 90vh;
+}
+
+/* --- SIDE NAVIGATION CARDS --- */
+.nav-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  /* Hide on mobile by default */
+  display: none; 
+}
+
+/* Show nav on larger screens */
+@media (min-width: 1024px) {
+  .nav-area {
+    display: flex;
+  }
+}
+
+.nav-btn {
+  /* Card Styling */
+  background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  
+  /* Layout */
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 220px; /* Limit width of side cards */
+  
+  /* Text Styling */
+  color: var(--text-secondary);
+  text-align: left;
+  
+  /* Interaction */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-area.right .nav-btn {
+  text-align: right;
+  flex-direction: row; /* Keep arrow on right */
+  justify-content: flex-end;
+}
+
+/* Hover Effects for Side Cards */
+.nav-btn:hover {
+  border-color: var(--accent-color);
+  background-color: #1a1a1a; /* Slightly lighter on hover */
+  color: var(--text-primary);
+  transform: translateY(-4px); /* Lift effect */
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.1); /* Blue glow */
+}
+
+.nav-arrow {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent-color);
+}
+
+.nav-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nav-sub {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #555;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+/* Finish Button Specifics */
+.nav-btn.finish {
+  border-color: var(--accent-color);
+}
+.nav-btn.finish .nav-label {
+  color: var(--accent-color);
+}
+
+/* --- MAIN DECK CARD --- */
+.deck-wrapper {
+  /* Flex sizing */
+  flex: 2; 
+  width: 100%;
+  max-width: 900px; 
+  
+  /* Card Styling */
+  min-height: 600px; 
+  height: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
   padding: 3rem;
-  min-height: 400px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   position: relative;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+/* --- SLIDE CONTENT --- */
+.slide-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .slide-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid #333;
   padding-bottom: 1rem;
+  margin-bottom: 2rem;
 }
 
 .slide-title {
-  font-size: 2rem;
+  font-size: 2.5rem;
   color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
 }
 
-.slide-content {
+.slide-subtitle {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+.slide-content-wrapper {
   font-size: 1.1rem;
   color: #ccc;
   line-height: 1.6;
+  text-align: left;
+  margin-bottom: 2rem; 
 }
 
-.slide-content ul {
-  list-style-type: none;
+/* --- FOOTER (Dots) --- */
+.deck-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: center;
+}
+
+.dots {
+  display: flex;
+  gap: 10px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #333;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.dot.active {
+  background: var(--accent-color);
+  transform: scale(1.2);
+}
+
+/* --- UTILITIES --- */
+.bullet-list {
+  list-style: none;
   padding: 0;
 }
-
-.slide-content li {
-  margin-bottom: 1rem;
+.bullet-list li {
+  margin-bottom: 1.5rem;
   padding-left: 1.5rem;
-  position: relative;
+  border-left: 2px solid #333;
+}
+.bullet-list li strong {
+  color: white;
+  display: block;
+  margin-bottom: 0.25rem;
 }
 
-.slide-content li::before {
-  content: "›";
-  position: absolute;
-  left: 0;
+.highlight {
   color: var(--accent-color);
   font-weight: bold;
 }
 
-/* Table for Competitors */
 .comp-table {
   width: 100%;
   border-collapse: collapse;
@@ -98,152 +311,31 @@
   padding: 15px 10px;
   border-bottom: 1px solid #222;
 }
-.highlight {
-  color: var(--accent-color);
-  font-weight: bold;
-}
-
-.controls {
-  margin-top: 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.progress {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  font-family: monospace;
-}
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-
-/* ... keep your root variables from before ... */
-
-/* Slide Layout */
-.deck-wrapper {
-  width: 100%;
-  max-width: 900px;
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 1024px) {
+  .pitch-layout {
+    gap: 0;
+    display: block; /* Stack normally */
+  }
   
-  /* CHANGE: Use min-height instead of fixed height */
-  min-height: 600px; 
-  height: auto;      /* Allows box to grow with content */
+  .deck-wrapper {
+    padding: 1.5rem;
+    min-height: 70vh;
+    max-width: 100%;
+  }
+
+  .slide-title {
+    font-size: 1.8rem;
+  }
   
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 2rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  
-  /* Ensure it doesn't touch the very top/bottom of screen on mobile */
-  margin: 2rem 0; 
-}
-
-/* 2. The Slide Content Container */
-.slide-container {
-  display: flex;
-  flex-direction: column;
-  flex: 1; /* This pushes the controls to the bottom */
-}
-
-.slide-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #333;
-  padding-bottom: 1rem;
-  margin-bottom: 2rem;
-}
-
-.rune-logo-small {
-  font-family: monospace;
-  border: 1px solid white;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-}
-
-.slide-title {
-  font-size: 2.2rem;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.slide-subtitle {
-  font-size: 1.2rem;
-  color: var(--accent-color);
-  margin-bottom: 1.5rem;
-  font-weight: 400;
-}
-
-.slide-content-wrapper {
-  font-size: 1.1rem;
-  color: #ccc;
-  line-height: 1.6;
-  text-align: left;
-  
-  /* Ensure there is always space before the buttons */
-  margin-bottom: 2rem; 
-}
-
-/* Bullet Lists */
-.bullet-list {
-  list-style: none;
-  padding: 0;
-}
-.bullet-list li {
-  margin-bottom: 1.5rem;
-  padding-left: 1.5rem;
-  border-left: 2px solid #333;
-}
-.bullet-list li strong {
-  color: white;
-  display: block;
-  margin-bottom: 0.25rem;
-}
-
-/* Controls */
-.deck-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  
-  /* Ensure controls don't get squashed */
-  flex-shrink: 0; 
-  
-  padding-top: 1rem;
-  border-top: 1px solid #333;
-  margin-top: auto; /* Double check to push to bottom */
-}
-
-.dots {
-  display: flex;
-  gap: 8px;
-}
-.dot {
-  width: 8px;
-  height: 8px;
-  background: #333;
-  border-radius: 50%;
-  cursor: pointer;
-}
-.dot.active {
-  background: var(--accent-color);
-}
-
-.highlight {
-  color: var(--accent-color);
-  font-weight: bold;
+  /* Hide side buttons on mobile/tablet */
+  .nav-area {
+    display: none;
+  }
 }

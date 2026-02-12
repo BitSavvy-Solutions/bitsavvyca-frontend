@@ -9,22 +9,38 @@ import Slide5 from './slides/Slide_Traction';
 import Slide6 from './slides/Slide_Milestones';
 import Slide7 from './slides/Slide_Vision';
 
-// Update the array order
+// Define slides with their titles for the navigation buttons
 const SLIDES = [
-  Slide1,
-  Slide2,
-  Slide3,
-  Slide4,
-  Slide5, 
-  Slide6,
-  Slide7
+  { Component: Slide1, title: "Intro" },
+  { Component: Slide2, title: "The Problem" },
+  { Component: Slide3, title: "The Solution" },
+  { Component: Slide4, title: "Competition" },
+  { Component: Slide5, title: "Traction" },
+  { Component: Slide6, title: "Roadmap" },
+  { Component: Slide7, title: "The Vision" }
 ];
 
-export default function PitchDeck({ onExit }) {
+export default function PitchDeck() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
   const navigate = useNavigate(); 
 
-  // Keyboard navigation
+  // --- Navigation Logic ---
+  const nextSlide = () => {
+    if (currentIndex < SLIDES.length - 1) {
+      setCurrentIndex(curr => curr + 1);
+    } else {
+      // Optional: Navigate home on last slide next click
+      // navigate('/'); 
+    }
+  };
+
+  const prevSlide = () => {
+    if (currentIndex > 0) setCurrentIndex(curr => curr - 1);
+  };
+
+  // --- Keyboard Navigation ---
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'ArrowRight') nextSlide();
@@ -34,46 +50,96 @@ export default function PitchDeck({ onExit }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [currentIndex]);
 
-  const nextSlide = () => {
-    if (currentIndex < SLIDES.length - 1) setCurrentIndex(curr => curr + 1);
+  // --- Swipe Logic (Mobile) ---
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null); 
+    setTouchStart(e.targetTouches[0].clientX);
   };
 
-  const prevSlide = () => {
-    if (currentIndex > 0) setCurrentIndex(curr => curr - 1);
+  const onTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
   };
 
-  const CurrentSlideComponent = SLIDES[currentIndex];
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) nextSlide();
+    if (isRightSwipe) prevSlide();
+  };
+
+  // --- Render Helpers ---
+  const CurrentSlideObj = SLIDES[currentIndex];
+  const CurrentComponent = CurrentSlideObj.Component;
+
+  // Get titles for buttons
+  const prevTitle = currentIndex > 0 ? SLIDES[currentIndex - 1].title : null;
+  const nextTitle = currentIndex < SLIDES.length - 1 ? SLIDES[currentIndex + 1].title : "Finish";
 
   return (
-    <div className="deck-wrapper">
-      <CurrentSlideComponent 
-        slideNum={currentIndex + 1} 
-        totalSlides={SLIDES.length} 
-      />
-
-      <div className="deck-controls">
-        <button onClick={prevSlide} disabled={currentIndex === 0}>
-          ← Prev
-        </button>
-        
-        <div className="dots">
-          {SLIDES.map((_, idx) => (
-            <span 
-              key={idx} 
-              className={`dot ${idx === currentIndex ? 'active' : ''}`}
-              onClick={() => setCurrentIndex(idx)}
-            />
-          ))}
-        </div>
-
-        {currentIndex === SLIDES.length - 1 ? (
-          <button onClick={() => navigate('/')} className="finish-btn">
-            Finish
+    <div 
+      className="pitch-layout"
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+    >
+      
+      {/* LEFT NAVIGATION BUTTON (Desktop) */}
+      <div className="nav-area left">
+        {currentIndex > 0 && (
+          <button className="nav-btn" onClick={prevSlide}>
+            <span className="nav-arrow">‹</span>
+            <span className="nav-label">
+              <span className="nav-sub">Previous</span>
+              {prevTitle}
+            </span>
           </button>
-        ) : (
-          <button onClick={nextSlide}>Next →</button>
         )}
       </div>
+
+      {/* MAIN SLIDE DECK */}
+      <div className="deck-wrapper">
+        <CurrentComponent 
+          slideNum={currentIndex + 1} 
+          totalSlides={SLIDES.length} 
+        />
+
+        {/* Bottom Dots (Keep these for context) */}
+        <div className="deck-footer">
+          <div className="dots">
+            {SLIDES.map((_, idx) => (
+              <span 
+                key={idx} 
+                className={`dot ${idx === currentIndex ? 'active' : ''}`}
+                onClick={() => setCurrentIndex(idx)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT NAVIGATION BUTTON (Desktop) */}
+      <div className="nav-area right">
+        {currentIndex < SLIDES.length - 1 ? (
+          <button className="nav-btn" onClick={nextSlide}>
+            <span className="nav-label">
+              <span className="nav-sub">Next</span>
+              {nextTitle}
+            </span>
+            <span className="nav-arrow">›</span>
+          </button>
+        ) : (
+          <button className="nav-btn finish" onClick={() => navigate('/')}>
+            <span className="nav-label">Back to Home</span>
+            <span className="nav-arrow">»</span>
+          </button>
+        )}
+      </div>
+
     </div>
   );
 }
