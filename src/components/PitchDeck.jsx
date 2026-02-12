@@ -81,6 +81,7 @@ export default function PitchDeck() {
   const prevTitle = currentIndex > 0 ? SLIDES[currentIndex - 1].title : null;
   const nextTitle = currentIndex < SLIDES.length - 1 ? SLIDES[currentIndex + 1].title : "Finish";
 
+
   return (
     <div 
       className="pitch-layout"
@@ -89,7 +90,7 @@ export default function PitchDeck() {
       onTouchEnd={onTouchEnd}
     >
       
-      {/* LEFT NAVIGATION BUTTON (Desktop) */}
+      {/* LEFT NAVIGATION BUTTON */}
       <div className="nav-area left">
         {currentIndex > 0 && (
           <button className="nav-btn" onClick={prevSlide}>
@@ -109,21 +110,35 @@ export default function PitchDeck() {
           totalSlides={SLIDES.length} 
         />
 
-        {/* Bottom Dots (Keep these for context) */}
+        {/* --- NEW TIMELINE FOOTER --- */}
         <div className="deck-footer">
-          <div className="dots">
-            {SLIDES.map((_, idx) => (
-              <span 
-                key={idx} 
-                className={`dot ${idx === currentIndex ? 'active' : ''}`}
-                onClick={() => setCurrentIndex(idx)}
-              />
-            ))}
+          <div className="timeline-container">
+            {/* The background line */}
+            <div className="timeline-line"></div>
+
+            {SLIDES.map((slide, idx) => {
+              // Determine status
+              let status = 'future';
+              if (idx === currentIndex) status = 'active';
+              else if (idx < currentIndex) status = 'past';
+
+              return (
+                <div 
+                  key={idx} 
+                  className={`timeline-step ${status}`}
+                  onClick={() => setCurrentIndex(idx)}
+                >
+                  <div className="step-dot"></div>
+                  <span className="step-label">{slide.title}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
+        {/* --------------------------- */}
       </div>
 
-      {/* RIGHT NAVIGATION BUTTON (Desktop) */}
+      {/* RIGHT NAVIGATION BUTTON */}
       <div className="nav-area right">
         {currentIndex < SLIDES.length - 1 ? (
           <button className="nav-btn" onClick={nextSlide}>
