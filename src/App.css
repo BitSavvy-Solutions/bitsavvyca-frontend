@@ -128,15 +128,30 @@
 .deck-wrapper {
   width: 100%;
   max-width: 900px;
-  height: 600px; /* Fixed height for consistency */
+  
+  /* CHANGE: Use min-height instead of fixed height */
+  min-height: 600px; 
+  height: auto;      /* Allows box to grow with content */
+  
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  
+  /* Ensure it doesn't touch the very top/bottom of screen on mobile */
+  margin: 2rem 0; 
+}
+
+/* 2. The Slide Content Container */
+.slide-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* This pushes the controls to the bottom */
 }
 
 .slide-header {
@@ -163,6 +178,7 @@
 .slide-title {
   font-size: 2.2rem;
   color: var(--text-primary);
+  line-height: 1.2;
 }
 
 .slide-subtitle {
@@ -177,6 +193,9 @@
   color: #ccc;
   line-height: 1.6;
   text-align: left;
+  
+  /* Ensure there is always space before the buttons */
+  margin-bottom: 2rem; 
 }
 
 /* Bullet Lists */
@@ -200,9 +219,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: auto;
+  
+  /* Ensure controls don't get squashed */
+  flex-shrink: 0; 
+  
   padding-top: 1rem;
   border-top: 1px solid #333;
+  margin-top: auto; /* Double check to push to bottom */
 }
 
 .dots {
