@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo'; 
+import DigitalGlobe from './DigitalGlobe'; // Import the new component
 
 export default function LandingPage() {
   return (
@@ -18,19 +19,25 @@ export default function LandingPage() {
         BitSavvy Community Space
       </h1>
 
-      {/* Updated Subtitle: Swapped "Community" for "Global Network" to avoid repetition */}
+      {/* The Rotating Digital Globe */}
+      <DigitalGlobe />
+      {/* Updated Subtitle */}
       <p className="hero-subtitle" style={{ maxWidth: '600px', marginInline: 'auto', lineHeight: '1.6' }}>
-        A global network of individuals building human-centric digital ecosystem.
+        A global network of individuals building a human-centric digital ecosystem.
       </p>
+
+
       
       <div className="button-group" style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+
+
+        <a href="https://github.com/orgs/BitSavvy-Solutions" target="_blank" rel="noreferrer">
+          <button>Plug In</button>
+        </a>
+
         <Link to="/pitch">
           <button className="primary-btn">View Our Pitch</button>
         </Link>
-
-        <a href="https://github.com/bitsavvy" target="_blank" rel="noreferrer">
-          <button>Join Us</button>
-        </a>
       </div>
     </div>
   );
