@@ -1,22 +1,28 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-
 import Slide1 from './slides/Slide_Intro';
 import Slide2 from './slides/Slide_Problem';
 import Slide3 from './slides/Slide_Solution';
 import Slide4 from './slides/Slide_Competition';
 import Slide5 from './slides/Slide_Traction'; 
-import Slide6 from './slides/Slide_BusinessModel'; // Import the new slide
+import Slide6 from './slides/Slide_BusinessModel';
 import Slide7 from './slides/Slide_Milestones';
 import Slide8 from './slides/Slide_Vision';
-// Define slides with their titles for the navigation buttons
+
+// 1. IMPORT THE NEW SLIDE
+import SlidePartners from './slides/Slide_Partners'; 
+
 const SLIDES = [
     { Component: Slide1, title: "Intro" },
+    
+    // 2. ADD IT TO THE ARRAY (e.g., as the second slide)
+    { Component: SlidePartners, title: "Ecosystem" },
+
     { Component: Slide2, title: "The Problem" },
     { Component: Slide3, title: "The Solution" },
-    { Component: Slide6, title: "Business Model" }, // Revenue & State
+    { Component: Slide6, title: "Business Model" },
     { Component: Slide4, title: "Competition" },
-    { Component: Slide5, title: "Current State" },       // Metrics
+    { Component: Slide5, title: "Current State" },
     { Component: Slide7, title: "Roadmap" },
     { Component: Slide8, title: "The Vision" }
   ];
