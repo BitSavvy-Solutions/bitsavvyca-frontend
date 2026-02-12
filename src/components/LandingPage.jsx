@@ -1,25 +1,36 @@
 import { Link } from 'react-router-dom';
-import Logo from './Logo'; // Import the component
+import Logo from './Logo'; 
 
 export default function LandingPage() {
   return (
     <div className="landing-container">
-      {/* Use the Logo Component here */}
       <div style={{ marginBottom: '20px' }}>
         <Logo size="large" />
       </div>
       
-      <h1 className="hero-title">BitSavvy Solutions</h1>
-      <p className="hero-subtitle">The Community Builders.</p>
+      {/* Smaller introductory text */}
+      <span style={{ fontSize: '1.5rem', color: '#888', fontWeight: '300', display: 'block' }}>
+        Welcome to
+      </span>
+
+      {/* Main Title */}
+      <h1 className="hero-title" style={{ marginTop: '0.2rem', lineHeight: '1.1' }}>
+        BitSavvy Community Space
+      </h1>
+
+      {/* Updated Subtitle: Swapped "Community" for "Global Network" to avoid repetition */}
+      <p className="hero-subtitle" style={{ maxWidth: '600px', marginInline: 'auto', lineHeight: '1.6' }}>
+        A global network of individuals building human-centric digital ecosystem.
+      </p>
       
       <div className="button-group" style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-        <a href="https://github.com/bitsavvy" target="_blank" rel="noreferrer">
-          <button>Join Community</button>
-        </a>
-        
         <Link to="/pitch">
-          <button className="primary-btn">View Pitch Deck</button>
+          <button className="primary-btn">View Our Pitch</button>
         </Link>
+
+        <a href="https://github.com/bitsavvy" target="_blank" rel="noreferrer">
+          <button>Join Us</button>
+        </a>
       </div>
     </div>
   );
