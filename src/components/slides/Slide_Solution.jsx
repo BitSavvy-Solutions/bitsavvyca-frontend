@@ -15,7 +15,8 @@ export default function Slide3_Solution(props) {
         </div>
 
         {/* BOTTOM: The 3 Core Pillars */}
-        <div style={{ 
+        {/* ADDED className="responsive-grid" */}
+        <div className="responsive-grid" style={{ 
           display: 'grid', 
           gridTemplateColumns: 'repeat(3, 1fr)', 
           gap: '2rem',

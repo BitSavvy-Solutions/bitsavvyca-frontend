@@ -8,16 +8,11 @@ import Slide5 from './slides/Slide_Traction';
 import Slide6 from './slides/Slide_BusinessModel';
 import Slide7 from './slides/Slide_Milestones';
 import Slide8 from './slides/Slide_Vision';
-
-// 1. IMPORT THE NEW SLIDE
 import SlidePartners from './slides/Slide_Partners'; 
 
 const SLIDES = [
     { Component: Slide1, title: "Intro" },
-    
-    // 2. ADD IT TO THE ARRAY (e.g., as the second slide)
     { Component: SlidePartners, title: "Ecosystem" },
-
     { Component: Slide2, title: "The Problem" },
     { Component: Slide3, title: "The Solution" },
     { Component: Slide6, title: "Business Model" },
@@ -37,14 +32,17 @@ export default function PitchDeck() {
   const nextSlide = () => {
     if (currentIndex < SLIDES.length - 1) {
       setCurrentIndex(curr => curr + 1);
+      window.scrollTo(0, 0); 
     } else {
-      // Optional: Navigate home on last slide next click
-      // navigate('/'); 
+      navigate('/'); 
     }
   };
 
   const prevSlide = () => {
-    if (currentIndex > 0) setCurrentIndex(curr => curr - 1);
+    if (currentIndex > 0) {
+      setCurrentIndex(curr => curr - 1);
+      window.scrollTo(0, 0);
+    }
   };
 
   // --- Keyboard Navigation ---
@@ -87,7 +85,6 @@ export default function PitchDeck() {
   const prevTitle = currentIndex > 0 ? SLIDES[currentIndex - 1].title : null;
   const nextTitle = currentIndex < SLIDES.length - 1 ? SLIDES[currentIndex + 1].title : "Finish";
 
-
   return (
     <div 
       className="pitch-layout"
@@ -96,7 +93,7 @@ export default function PitchDeck() {
       onTouchEnd={onTouchEnd}
     >
       
-      {/* LEFT NAVIGATION BUTTON */}
+      {/* DESKTOP LEFT NAV (Hidden on Mobile via CSS) */}
       <div className="nav-area left">
         {currentIndex > 0 && (
           <button className="nav-btn" onClick={prevSlide}>
@@ -109,21 +106,18 @@ export default function PitchDeck() {
         )}
       </div>
 
-      {/* MAIN SLIDE DECK */}
+      {/* MAIN CONTENT AREA */}
       <div className="deck-wrapper">
         <CurrentComponent 
           slideNum={currentIndex + 1} 
           totalSlides={SLIDES.length} 
         />
 
-        {/* --- NEW TIMELINE FOOTER --- */}
+        {/* DESKTOP TIMELINE (Hidden on Mobile via CSS) */}
         <div className="deck-footer">
           <div className="timeline-container">
-            {/* The background line */}
             <div className="timeline-line"></div>
-
             {SLIDES.map((slide, idx) => {
-              // Determine status
               let status = 'future';
               if (idx === currentIndex) status = 'active';
               else if (idx < currentIndex) status = 'past';
@@ -141,10 +135,9 @@ export default function PitchDeck() {
             })}
           </div>
         </div>
-        {/* --------------------------- */}
       </div>
 
-      {/* RIGHT NAVIGATION BUTTON */}
+      {/* DESKTOP RIGHT NAV (Hidden on Mobile via CSS) */}
       <div className="nav-area right">
         {currentIndex < SLIDES.length - 1 ? (
           <button className="nav-btn" onClick={nextSlide}>
@@ -160,6 +153,41 @@ export default function PitchDeck() {
             <span className="nav-arrow">»</span>
           </button>
         )}
+      </div>
+
+      {/* --- MOBILE BOTTOM NAVIGATION BAR --- */}
+      <div className="mobile-nav-area">
+        
+        {/* PREVIOUS BUTTON */}
+        <button 
+          className="mobile-btn" 
+          onClick={prevSlide} 
+          disabled={currentIndex === 0}
+        >
+          {currentIndex > 0 ? (
+            <>
+              <span className="mobile-nav-sub">Prev</span>
+              <span className="mobile-nav-title">{prevTitle}</span>
+            </>
+          ) : (
+            <span className="mobile-nav-title">Start</span>
+          )}
+        </button>
+        
+        {/* NEXT BUTTON */}
+        <button 
+          className="mobile-btn primary" 
+          onClick={nextSlide}
+        >
+          {currentIndex === SLIDES.length - 1 ? (
+            <span className="mobile-nav-title">Finish</span>
+          ) : (
+            <>
+              <span className="mobile-nav-sub">Next</span>
+              <span className="mobile-nav-title">{nextTitle}</span>
+            </>
+          )}
+        </button>
       </div>
 
     </div>

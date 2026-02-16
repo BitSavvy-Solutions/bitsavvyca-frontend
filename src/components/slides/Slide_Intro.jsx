@@ -23,13 +23,16 @@ export default function Slide1_Intro(props) {
           </p>
         </div>
 
-        {/* The 3 Pillars of Identity */}
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: '1fr 1fr 1fr', 
-          gap: '1.5rem',
-          marginTop: '1rem'
-        }}>
+        {/* The 3 Pillars of Identity - ADDED CLASS 'responsive-grid' */}
+        <div 
+          className="responsive-grid"
+          style={{ 
+            display: 'grid', 
+            gridTemplateColumns: '1fr 1fr 1fr', 
+            gap: '1.5rem',
+            marginTop: '1rem'
+          }}
+        >
           
           {/* 1. Global Reach */}
           <div style={{ 

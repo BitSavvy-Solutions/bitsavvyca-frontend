@@ -57,7 +57,6 @@ button:hover {
 
 #root {
   width: 100%;
-  /* Allow full width for the 3-column layout */
   max-width: 100%; 
   margin: 0;
   padding: 1rem;
@@ -96,64 +95,58 @@ button:hover {
   justify-content: center;
   gap: 2rem;
   width: 100%;
-  max-width: 1600px; /* Wide container to fit side cards */
+  max-width: 1600px; 
   margin: 0 auto;
   min-height: 90vh;
 }
 
-/* --- SIDE NAVIGATION CARDS --- */
+/* --- SIDE NAVIGATION CARDS (Desktop) --- */
 .nav-area {
   flex: 1;
   display: flex;
   justify-content: center;
-  /* Hide on mobile by default */
-  display: none; 
+  display: none; /* Hidden by default */
 }
 
-/* Show nav on larger screens */
-@media (min-width: 1024px) {
+/* 
+   STATE 1: DESKTOP 
+   Only show side navs if screen is LARGER than 1024px 
+*/
+@media (min-width: 1025px) {
   .nav-area {
     display: flex;
   }
 }
 
 .nav-btn {
-  /* Card Styling */
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  
-  /* Layout */
   display: flex;
   align-items: center;
   gap: 1rem;
   width: 100%;
-  max-width: 220px; /* Limit width of side cards */
-  
-  /* Text Styling */
+  max-width: 220px;
   color: var(--text-secondary);
   text-align: left;
-  
-  /* Interaction */
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .nav-area.right .nav-btn {
   text-align: right;
-  flex-direction: row; /* Keep arrow on right */
+  flex-direction: row;
   justify-content: flex-end;
 }
 
-/* Hover Effects for Side Cards */
 .nav-btn:hover {
   border-color: var(--accent-color);
-  background-color: #1a1a1a; /* Slightly lighter on hover */
+  background-color: #1a1a1a;
   color: var(--text-primary);
-  transform: translateY(-4px); /* Lift effect */
-  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.1); /* Blue glow */
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.1);
 }
 
 .nav-arrow {
@@ -178,7 +171,6 @@ button:hover {
   margin-bottom: 4px;
 }
 
-/* Finish Button Specifics */
 .nav-btn.finish {
   border-color: var(--accent-color);
 }
@@ -188,12 +180,9 @@ button:hover {
 
 /* --- MAIN DECK CARD --- */
 .deck-wrapper {
-  /* Flex sizing */
   flex: 2; 
   width: 100%;
   max-width: 900px; 
-  
-  /* Card Styling */
   min-height: 600px; 
   height: auto;
   background: var(--card-bg);
@@ -201,8 +190,6 @@ button:hover {
   border-radius: 16px;
   padding: 3rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  
-  /* Layout */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -248,7 +235,7 @@ button:hover {
   margin-bottom: 2rem; 
 }
 
-/* --- FOOTER (Dots) --- */
+/* --- DESKTOP TIMELINE FOOTER --- */
 .deck-footer {
   margin-top: 2rem;
   padding-top: 1rem;
@@ -257,22 +244,82 @@ button:hover {
   justify-content: center;
 }
 
-.dots {
+.timeline-container {
+  position: relative;
   display: flex;
-  gap: 10px;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0 15px;
+  box-sizing: border-box;
 }
-.dot {
-  width: 8px;
-  height: 8px;
+
+.timeline-line {
+  position: absolute;
+  top: 6px;
+  left: 30px;
+  right: 30px;
+  height: 2px;
   background: #333;
-  border-radius: 50%;
+  z-index: 0;
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   cursor: pointer;
-  transition: background 0.3s;
+  flex: 1;
+  transition: all 0.3s ease;
 }
-.dot.active {
-  background: var(--accent-color);
-  transform: scale(1.2);
+
+.step-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--card-bg);
+  border: 2px solid #333;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 5px var(--card-bg);
 }
+
+.step-label {
+  font-size: 0.7rem;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Timeline States */
+.timeline-step.past .step-dot {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  opacity: 0.6;
+}
+.timeline-step.past .step-label { color: #666; }
+
+.timeline-step.active .step-dot {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: scale(1.3);
+  box-shadow: 0 0 0 5px var(--card-bg), 0 0 15px var(--accent-color);
+}
+.timeline-step.active .step-label {
+  color: white;
+  font-weight: 700;
+  transform: translateY(2px);
+}
+
+.timeline-step.future .step-dot {
+  background-color: var(--card-bg);
+  border-color: #444;
+}
+.timeline-step.future .step-label { color: #333; }
+
 
 /* --- UTILITIES --- */
 .bullet-list {
@@ -317,143 +364,126 @@ button:hover {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- MOBILE RESPONSIVENESS --- */
+/* --- MOBILE NAVIGATION BAR (Hidden on Desktop) --- */
+.mobile-nav-area {
+  display: none;
+}
+
+/* 
+   STATE 2: MOBILE / TABLET 
+   Triggered immediately when screen is 1024px or smaller.
+   This removes the intermediate "wide" state.
+*/
 @media (max-width: 1024px) {
-  .pitch-layout {
-    gap: 0;
-    display: block; /* Stack normally */
-  }
   
+  /* 1. Remove the "Card" look completely */
   .deck-wrapper {
-    padding: 1.5rem;
-    min-height: 70vh;
-    max-width: 100%;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    min-height: auto;
+    margin-bottom: 80px; /* Space for the fixed bottom bar */
   }
 
+  /* 2. Ensure full width */
+  .pitch-layout {
+    display: block; /* Stack vertically */
+    padding: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 0;
+  }
+
+  /* 3. Typography adjustments */
   .slide-title {
-    font-size: 1.8rem;
+    font-size: 2rem;
+    margin-top: 1rem;
   }
   
-  /* Hide side buttons on mobile/tablet */
+  .slide-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* 4. Hide Desktop Timeline & Side Navs */
+  .deck-footer {
+    display: none; 
+  }
   .nav-area {
     display: none;
   }
-}
-/* --- TIMELINE NAVIGATION --- */
 
-.deck-footer {
-  margin-top: auto;
-  padding-top: 3rem; /* More space above the timeline */
-  width: 100%;
-}
-
-.timeline-container {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  width: 100%;
-  padding: 0 15px; /* Padding ensures the first/last dots aren't cut off */
-  box-sizing: border-box;
-}
-
-/* The horizontal line */
-.timeline-line {
-  position: absolute;
-  top: 6px; /* Vertically centered with the 14px dots */
-  left: 30px; /* Starts after the first dot's center roughly */
-  right: 30px; /* Ends before the last dot's center */
-  height: 2px;
-  background: #333;
-  z-index: 0;
-}
-
-/* Individual Step Wrapper */
-.timeline-step {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  flex: 1; /* Distribute space evenly */
-  transition: all 0.3s ease;
-}
-
-/* The Dot Circle */
-.step-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background-color: var(--card-bg); /* Default bg matches card */
-  border: 2px solid #333; /* Default border for future */
-  margin-bottom: 15px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 0 5px var(--card-bg); /* Creates the "gap" in the line around the dot */
-}
-
-/* The Text Label */
-.step-label {
-  font-size: 0.7rem;
-  text-align: center;
-  line-height: 1.2;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-/* --- STATE 1: PAST (Completed) --- */
-.timeline-step.past .step-dot {
-  background-color: var(--accent-color); /* Blue Fill */
-  border-color: var(--accent-color);
-  opacity: 0.6; /* Slightly dimmed blue */
-}
-.timeline-step.past .step-label {
-  color: #666; /* Dimmed text */
-}
-.timeline-step.past:hover .step-label {
-  color: #999;
-}
-
-/* --- STATE 2: ACTIVE (Current) --- */
-.timeline-step.active .step-dot {
-  background-color: var(--accent-color); /* Blue Fill */
-  border-color: var(--accent-color);
-  transform: scale(1.3); /* Larger */
-  box-shadow: 0 0 0 5px var(--card-bg), 0 0 15px var(--accent-color); /* Gap + Glow */
-}
-.timeline-step.active .step-label {
-  color: white; /* Bright White Text */
-  font-weight: 700;
-  transform: translateY(2px);
-}
-
-/* --- STATE 3: FUTURE (Upcoming) --- */
-.timeline-step.future .step-dot {
-  background-color: var(--card-bg); /* Hollow center */
-  border-color: #444; /* Dark gray border */
-}
-.timeline-step.future .step-label {
-  color: #333; /* Very dark gray text (Visible but faint) */
-}
-.timeline-step.future:hover .step-dot {
-  border-color: #666;
-}
-.timeline-step.future:hover .step-label {
-  color: #666;
-}
-
-/* --- MOBILE RESPONSIVENESS --- */
-@media (max-width: 768px) {
-  /* On small screens, hide labels except for the active one to prevent overlapping */
-  .step-label {
-    display: none;
+  /* 5. Show Mobile Bottom Nav */
+  .mobile-nav-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(13, 13, 13, 0.95); /* Semi-transparent black */
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #333;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    z-index: 100;
+    gap: 1rem;
   }
-  
-  .timeline-step.active .step-label {
-    display: block;
-    position: absolute;
-    top: 25px;
-    width: 120px;
-    background: var(--card-bg);
+
+  .mobile-btn {
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    flex: 1;
+    max-width: 50%;
+    cursor: pointer;
+    
+    /* Flex layout for stacking text */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+  }
+
+  .mobile-btn:disabled {
+    opacity: 0.3;
+    border-color: #333;
+    background: transparent;
+  }
+
+  .mobile-btn.primary {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+  }
+
+  /* New styles for the text inside buttons */
+  .mobile-nav-sub {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .mobile-nav-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%; /* Ensures long titles don't break layout */
+  }
+
+  /* 6. Utility to stack 3-column grids vertically */
+  .responsive-grid {
+    grid-template-columns: 1fr !important;
   }
 }

@@ -2,7 +2,6 @@ import SlideLayout from '../SlideLayout';
 
 export default function Slide_Traction(props) {
   
-
     const linkStyle = {
         textDecoration: 'underline',
         textDecorationColor: '#3b82f6',
@@ -32,7 +31,8 @@ export default function Slide_Traction(props) {
             ● Live / Open Beta
           </h3>
           
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+          {/* ADDED className="responsive-grid" */}
+          <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
             
             {/* AIDA */}
             <div style={{ 
@@ -93,7 +93,8 @@ export default function Slide_Traction(props) {
             ● Under Development
           </h3>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
+          {/* ADDED className="responsive-grid" */}
+          <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
             
             {/* DeepMask */}
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '8px', border: '1px solid #222' }}>

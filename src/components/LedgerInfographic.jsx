@@ -15,7 +15,7 @@ export default function WorkLedgerGraphic() {
       {/* The Block Chain Container */}
       <div className="block-chain">
         
-        {/* BLOCK 3: FUTURE (Unpaid / User Owned) */}
+        {/* BLOCK 3: FUTURE */}
         <div className="block unpaid future">
           <div className="block-header">
             <span className="task-id">#1042</span>
@@ -31,7 +31,7 @@ export default function WorkLedgerGraphic() {
           </div>
         </div>
 
-        {/* BLOCK 2: CURRENT (The Example / Unpaid / User Owned) */}
+        {/* BLOCK 2: CURRENT */}
         <div className="block unpaid current">
           <div className="glow-effect"></div>
           <div className="block-header">
@@ -48,7 +48,7 @@ export default function WorkLedgerGraphic() {
           </div>
         </div>
 
-        {/* BLOCK 1: PAST (Paid / BitSavvy Owned) */}
+        {/* BLOCK 1: PAST */}
         <div className="block paid">
           <div className="block-header">
             <span className="task-id">#1040</span>
@@ -75,15 +75,16 @@ export default function WorkLedgerGraphic() {
           border-radius: 12px;
           position: relative;
           overflow: hidden;
+          width: 100%;
+          box-sizing: border-box;
         }
 
-        /* Revenue Arrow Animation */
         .revenue-stream {
           display: flex;
           align-items: center;
           justify-content: flex-end;
           margin-bottom: 1rem;
-          color: #4ade80; /* Green */
+          color: #4ade80;
           font-family: monospace;
           font-size: 0.9rem;
         }
@@ -110,7 +111,6 @@ export default function WorkLedgerGraphic() {
           align-items: center;
         }
 
-        /* Base Block Styles */
         .block {
           width: 140px;
           background: #1a1a1a;
@@ -165,50 +165,35 @@ export default function WorkLedgerGraphic() {
           border-top: 1px solid rgba(255,255,255,0.1);
         }
 
-        /* --- STATE: UNPAID (Colorful) --- */
+        /* --- STATE STYLES --- */
         .block.unpaid {
           border: 1px solid #3b82f6;
           box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
         }
-        
-        .block.unpaid .total {
-          color: #3b82f6;
-        }
+        .block.unpaid .total { color: #3b82f6; }
 
         .block.unpaid.current {
-          transform: scale(1.1); /* Highlight the active one */
-          border-color: #a855f7; /* Purple accent for current */
+          transform: scale(1.1);
+          border-color: #a855f7;
           z-index: 2;
           background: #222;
         }
-        
-        .block.unpaid.current .total {
-          color: #a855f7;
-        }
+        .block.unpaid.current .total { color: #a855f7; }
 
-        .user-owned {
-          color: #ccc;
-        }
-        .user-owned strong {
-          color: #fff;
-        }
+        .user-owned { color: #ccc; }
+        .user-owned strong { color: #fff; }
 
-        /* --- STATE: PAID (Gray / IP) --- */
         .block.paid {
           border: 1px solid #444;
           background: #111;
           opacity: 0.8;
           filter: grayscale(100%);
         }
-
         .block.paid .total {
           color: #666;
-          text-decoration: line-through; /* Optional: shows it's settled */
+          text-decoration: line-through;
         }
-
-        .protocol-owned {
-          color: #666;
-        }
+        .protocol-owned { color: #666; }
         
         .paid-badge {
           background: #333;
@@ -216,12 +201,30 @@ export default function WorkLedgerGraphic() {
           padding: 1px 4px;
           border-radius: 3px;
         }
-
         .badge.active {
           background: rgba(168, 85, 247, 0.2);
           color: #a855f7;
           padding: 1px 4px;
           border-radius: 3px;
+        }
+
+        /* --- MOBILE FIX --- */
+        @media (max-width: 600px) {
+          .block-chain {
+            flex-direction: column; /* Stack vertically */
+            width: 100%;
+          }
+          .block {
+            width: 100%; /* Full width */
+            margin-bottom: 10px;
+          }
+          .block.unpaid.current {
+            transform: scale(1); /* Remove scale effect on mobile to fit */
+            border-width: 2px;
+          }
+          .revenue-stream {
+            justify-content: center;
+          }
         }
 
       `}</style>

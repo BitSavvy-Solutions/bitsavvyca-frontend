@@ -15,23 +15,17 @@ export default function Slide8_Vision(props) {
         {/* Main Headline Section */}
         <div style={{ marginBottom: '2rem' }}>
           
-          <h1 style={{ fontSize: '3rem', lineHeight: '1.3', color: '#fff', fontWeight: '700' }}>
+          {/* Replaced inline styles with classes */}
+          <h1 className="vision-headline">
             We want to become the   
 
             billion 
             
-            {/* Strikethrough Dollar - Added margin for spacing */}
-            <span style={{ 
-              textDecoration: 'line-through', 
-              textDecorationThickness: '3px',
-              color: '#555', 
-              margin: '0 15px' 
-            }}>
+            <span className="vision-strike">
               dollar
             </span>
 
-            {/* Highlighted People - Added margin for spacing */}
-            <span className="highlight" style={{ fontSize: '3.5rem', margin: '0 15px 0 5px' }}>
+            <span className="vision-highlight">
               people
             </span>
             
@@ -57,7 +51,40 @@ export default function Slide8_Vision(props) {
           </button>
         </a>
 
- 
+        <style>{`
+          .vision-headline {
+            font-size: 3rem;
+            line-height: 1.3;
+            color: #fff;
+            font-weight: 700;
+          }
+          .vision-strike {
+            text-decoration: line-through;
+            text-decoration-thickness: 3px;
+            color: #555;
+            margin: 0 15px;
+          }
+          .vision-highlight {
+            font-size: 3.5rem;
+            margin: 0 15px 0 5px;
+            color: #3b82f6; /* Accent color */
+          }
+
+          /* Mobile Adjustments */
+          @media (max-width: 768px) {
+            .vision-headline {
+              font-size: 1.8rem; /* Much smaller */
+            }
+            .vision-highlight {
+              font-size: 2.2rem; /* Much smaller */
+              display: block;    /* Put on its own line for emphasis */
+              margin: 10px 0;
+            }
+            .vision-strike {
+              margin: 0 5px;
+            }
+          }
+        `}</style>
 
       </div>
     </SlideLayout>
