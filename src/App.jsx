@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './components/LandingPage';
 import PitchDeck from './components/PitchDeck';
 import './App.css';
@@ -9,12 +9,11 @@ function App() {
       {/* The Home Page */}
       <Route path="/" element={<LandingPage />} />
       
-      {/* The Pitch Deck */}
-      <Route path="/pitch" element={<PitchDeck />} />
-      
-      {/* Future pages can go here easily:
-      <Route path="/about" element={<About />} /> 
+      {/* 
+         The Pitch Deck 
+         We use "/*" so it matches /pitch, /pitch/intro, /pitch/vision, etc.
       */}
+      <Route path="/pitch/*" element={<PitchDeck />} />
     </Routes>
   );
 }

@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import Slide1 from './slides/Slide_Intro';
 import Slide2 from './slides/Slide_Problem';
 import Slide3 from './slides/Slide_Solution';
@@ -11,27 +11,37 @@ import Slide8 from './slides/Slide_Vision';
 import SlidePartners from './slides/Slide_Partners'; 
 
 const SLIDES = [
-    { Component: Slide1, title: "Intro" },
-    { Component: SlidePartners, title: "Ecosystem" },
-    { Component: Slide2, title: "The Problem" },
-    { Component: Slide3, title: "The Solution" },
-    { Component: Slide6, title: "Business Model" },
-    { Component: Slide4, title: "Competition" },
-    { Component: Slide5, title: "Current State" },
-    { Component: Slide7, title: "Roadmap" },
-    { Component: Slide8, title: "The Vision" }
-  ];
+    { id: 'intro',          Component: Slide1,          title: "Intro" },
+    { id: 'ecosystem',      Component: SlidePartners,   title: "Ecosystem" },
+    { id: 'problem',        Component: Slide2,          title: "The Problem" },
+    { id: 'solution',       Component: Slide3,          title: "The Solution" },
+    { id: 'business-model', Component: Slide6,          title: "Business Model" },
+    { id: 'competition',    Component: Slide4,          title: "Competition" },
+    { id: 'traction',       Component: Slide5,          title: "Current State" },
+    { id: 'roadmap',        Component: Slide7,          title: "Roadmap" },
+    { id: 'vision',         Component: Slide8,          title: "The Vision" }
+];
 
 export default function PitchDeck() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  // --- 1. ALL HOOKS MUST BE DECLARED AT THE TOP ---
+  const navigate = useNavigate();
+  const location = useLocation();
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
-  const navigate = useNavigate(); 
 
-  // --- Navigation Logic ---
+  // --- 2. CALCULATE STATE ---
+  // Strip '/pitch/' to get the slug
+  const currentSlug = location.pathname.replace('/pitch/', '').replace('/pitch', '');
+  
+  // Find index. If slug is empty or not found, default to -1
+  const currentIndex = SLIDES.findIndex(s => s.id === currentSlug);
+
+  // --- 3. DEFINE FUNCTIONS & EFFECTS (Still before any returns) ---
+  
   const nextSlide = () => {
     if (currentIndex < SLIDES.length - 1) {
-      setCurrentIndex(curr => curr + 1);
+      const nextSlug = SLIDES[currentIndex + 1].id;
+      navigate(`/pitch/${nextSlug}`);
       window.scrollTo(0, 0); 
     } else {
       navigate('/'); 
@@ -40,12 +50,19 @@ export default function PitchDeck() {
 
   const prevSlide = () => {
     if (currentIndex > 0) {
-      setCurrentIndex(curr => curr - 1);
+      const prevSlug = SLIDES[currentIndex - 1].id;
+      navigate(`/pitch/${prevSlug}`);
       window.scrollTo(0, 0);
     }
   };
 
-  // --- Keyboard Navigation ---
+  const goToSlide = (index) => {
+    const slug = SLIDES[index].id;
+    navigate(`/pitch/${slug}`);
+    window.scrollTo(0, 0);
+  };
+
+  // Keyboard Navigation Effect
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'ArrowRight') nextSlide();
@@ -53,9 +70,9 @@ export default function PitchDeck() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentIndex]);
+  }, [currentIndex, navigate]); // Added dependencies
 
-  // --- Swipe Logic (Mobile) ---
+  // Swipe Logic
   const minSwipeDistance = 50;
 
   const onTouchStart = (e) => {
@@ -77,11 +94,24 @@ export default function PitchDeck() {
     if (isRightSwipe) prevSlide();
   };
 
-  // --- Render Helpers ---
-  const CurrentSlideObj = SLIDES[currentIndex];
+  // --- 4. CONDITIONAL RETURNS (Must be AFTER all Hooks) ---
+
+  // If we are at exactly "/pitch" or "/pitch/", redirect to first slide
+  if (location.pathname === '/pitch' || location.pathname === '/pitch/') {
+    return <Navigate to={`/pitch/${SLIDES[0].id}`} replace />;
+  }
+  
+  // If slug doesn't exist (e.g. /pitch/banana), redirect to start
+  if (currentIndex === -1 && currentSlug !== '') {
+    return <Navigate to={`/pitch/${SLIDES[0].id}`} replace />;
+  }
+
+  // --- 5. RENDER ---
+  
+  // Safe fallback if currentIndex is -1 (though the redirect above handles it, this prevents crashes during the split second before redirect)
+  const CurrentSlideObj = SLIDES[currentIndex] || SLIDES[0];
   const CurrentComponent = CurrentSlideObj.Component;
 
-  // Get titles for buttons
   const prevTitle = currentIndex > 0 ? SLIDES[currentIndex - 1].title : null;
   const nextTitle = currentIndex < SLIDES.length - 1 ? SLIDES[currentIndex + 1].title : "Finish";
 
@@ -93,7 +123,7 @@ export default function PitchDeck() {
       onTouchEnd={onTouchEnd}
     >
       
-      {/* DESKTOP LEFT NAV (Hidden on Mobile via CSS) */}
+      {/* DESKTOP LEFT NAV */}
       <div className="nav-area left">
         {currentIndex > 0 && (
           <button className="nav-btn" onClick={prevSlide}>
@@ -113,7 +143,7 @@ export default function PitchDeck() {
           totalSlides={SLIDES.length} 
         />
 
-        {/* DESKTOP TIMELINE (Hidden on Mobile via CSS) */}
+        {/* DESKTOP TIMELINE */}
         <div className="deck-footer">
           <div className="timeline-container">
             <div className="timeline-line"></div>
@@ -124,9 +154,9 @@ export default function PitchDeck() {
 
               return (
                 <div 
-                  key={idx} 
+                  key={slide.id} 
                   className={`timeline-step ${status}`}
-                  onClick={() => setCurrentIndex(idx)}
+                  onClick={() => goToSlide(idx)}
                 >
                   <div className="step-dot"></div>
                   <span className="step-label">{slide.title}</span>
@@ -137,7 +167,7 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* DESKTOP RIGHT NAV (Hidden on Mobile via CSS) */}
+      {/* DESKTOP RIGHT NAV */}
       <div className="nav-area right">
         {currentIndex < SLIDES.length - 1 ? (
           <button className="nav-btn" onClick={nextSlide}>
@@ -155,10 +185,8 @@ export default function PitchDeck() {
         )}
       </div>
 
-      {/* --- MOBILE BOTTOM NAVIGATION BAR --- */}
+      {/* MOBILE BOTTOM NAV */}
       <div className="mobile-nav-area">
-        
-        {/* PREVIOUS BUTTON */}
         <button 
           className="mobile-btn" 
           onClick={prevSlide} 
@@ -174,7 +202,6 @@ export default function PitchDeck() {
           )}
         </button>
         
-        {/* NEXT BUTTON */}
         <button 
           className="mobile-btn primary" 
           onClick={nextSlide}
