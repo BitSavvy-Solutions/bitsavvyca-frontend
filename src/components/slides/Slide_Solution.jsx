@@ -15,8 +15,7 @@ export default function Slide3_Solution(props) {
         </div>
 
         {/* BOTTOM: The 3 Core Pillars */}
-        {/* ADDED className="responsive-grid" */}
-        <div className="responsive-grid" style={{ 
+        <div style={{ 
           display: 'grid', 
           gridTemplateColumns: 'repeat(3, 1fr)', 
           gap: '2rem',
@@ -53,7 +52,8 @@ export default function Slide3_Solution(props) {
             </p>
           </div>
 
-          {/* Point 3: The Result (Revenue) */}
+
+          {/* Point 3: Payouts */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
               <div style={{ 
@@ -61,12 +61,13 @@ export default function Slide3_Solution(props) {
                 borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', 
                 fontWeight: 'bold', fontSize: '0.8rem', flexShrink: 0 
               }}>3</div>
-              <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'white' }}>Revenue Flow</h3>
+              <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'white' }}>Margins Buy Back Blocks</h3>
             </div>
             <p style={{ margin: 0, color: '#ccc', fontSize: '0.9rem', lineHeight: '1.5' }}>
-              App usage is charged on a <strong>cost-plus basis</strong>. That revenue is automatically redirected to the contributors defined in the ledger.
+              Apps usage is charged on a <strong>cost-plus basis</strong>. We use the margin to <strong>buy back blocks</strong> from contributors at the established fair market rate.
             </p>
           </div>
+
 
         </div>
 

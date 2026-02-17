@@ -76,7 +76,7 @@ export default function Slide_Traction(props) {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#3b82f6' }}>30</div>
-                  <div style={{ fontSize: '0.7rem', color: '#888' }}>Active Students</div>
+                  <div style={{ fontSize: '0.7rem', color: '#888' }}>Beta Learners</div>
                 </div>
               </div>
               <div style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#ccc' }}>
