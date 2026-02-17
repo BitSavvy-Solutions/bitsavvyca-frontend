@@ -4,28 +4,31 @@ export default function VennDiagram() {
   return (
     <div className="venn-wrapper">
       
-      {/* Circle 1: Top Left */}
+      {/* Circle 1: Top Left - AIGS */}
       <div className="venn-circle circle-1">
         <div className="venn-label">
-          aigs.ca
+          AIGS  
+Canada
         </div>
       </div>
 
-      {/* Circle 2: Top Right */}
+      {/* Circle 2: Top Right - CodeBlossom */}
       <div className="venn-circle circle-2">
         <div className="venn-label">
-          code-blossom.com
+          Code  
+Blossom
         </div>
       </div>
 
-      {/* Circle 3: Bottom */}
+      {/* Circle 3: Bottom - HasGeek */}
       <div className="venn-circle circle-3">
         <div className="venn-label">
-          hasgeek india
+          HasGeek  
+India
         </div>
       </div>
 
-      {/* Center Intersection Label (Optional - The Result) */}
+      {/* Center Intersection Label */}
       <div className="center-intersection">
         <span className="bit-logo">BitSavvy</span>
       </div>
@@ -35,8 +38,7 @@ export default function VennDiagram() {
           position: relative;
           width: 380px;
           height: 360px;
-          margin: 2rem auto;
-          /* Center the content */
+          margin: 1rem auto;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -53,44 +55,45 @@ export default function VennDiagram() {
           text-align: center;
           backdrop-filter: blur(4px);
           transition: all 0.5s ease;
-          
-          /* Blending for the "overlap" effect */
           mix-blend-mode: screen; 
         }
 
         .venn-label {
           font-weight: 700;
-          font-size: 1rem;
+          font-size: 1.1rem;
+          line-height: 1.1;
           color: #fff;
           text-shadow: 0 2px 4px rgba(0,0,0,0.8);
           z-index: 10;
           pointer-events: none;
+          text-transform: uppercase;
+          letter-spacing: 1px;
         }
 
-        /* --- Circle 1: IGS (Blue/Cyan) --- */
+        /* --- Circle 1: AIGS (Blue) --- */
         .circle-1 {
           top: 0;
           left: 20px;
-          background: rgba(59, 130, 246, 0.15); /* Blue tint */
+          background: rgba(59, 130, 246, 0.15);
           border: 2px solid #3b82f6;
           box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
         }
 
-        /* --- Circle 2: CodeBlossom (Pink/Purple) --- */
+        /* --- Circle 2: CodeBlossom (Pink) --- */
         .circle-2 {
           top: 0;
           right: 20px;
-          background: rgba(236, 72, 153, 0.15); /* Pink tint */
+          background: rgba(236, 72, 153, 0.15);
           border: 2px solid #ec4899;
           box-shadow: 0 0 30px rgba(236, 72, 153, 0.2);
         }
 
-        /* --- Circle 3: HasGeek (Green/Teal) --- */
+        /* --- Circle 3: HasGeek (Green) --- */
         .circle-3 {
           bottom: 0;
           left: 50%;
           transform: translateX(-50%);
-          background: rgba(34, 197, 94, 0.15); /* Green tint */
+          background: rgba(34, 197, 94, 0.15);
           border: 2px solid #22c55e;
           box-shadow: 0 0 30px rgba(34, 197, 94, 0.2);
         }
@@ -111,29 +114,30 @@ export default function VennDiagram() {
           letter-spacing: 1px;
           color: #fff;
           text-transform: uppercase;
-          background: rgba(0,0,0,0.6);
-          padding: 4px 8px;
+          background: rgba(0,0,0,0.8);
+          padding: 6px 10px;
           border-radius: 4px;
           border: 1px solid rgba(255,255,255,0.3);
+          box-shadow: 0 4px 10px rgba(0,0,0,0.5);
         }
 
         /* Hover Effects */
         .venn-wrapper:hover .venn-circle {
-          opacity: 0.4;
+          opacity: 0.3;
         }
         .venn-wrapper .venn-circle:hover {
           opacity: 1;
           transform: scale(1.05);
           z-index: 15;
         }
-        /* Fix for the bottom circle transform on hover */
         .venn-wrapper .circle-3:hover {
           transform: translateX(-50%) scale(1.05);
         }
 
         @media (max-width: 600px) {
           .venn-wrapper {
-            transform: scale(0.7);
+            transform: scale(0.65);
+            margin: 0 auto;
           }
         }
       `}</style>
