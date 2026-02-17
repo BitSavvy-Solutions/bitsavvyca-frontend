@@ -4,15 +4,7 @@ export default function VennDiagram() {
   return (
     <div className="venn-wrapper">
       
-      {/* Circle 1: Top Left - AIGS */}
-      <div className="venn-circle circle-1">
-        <div className="venn-label">
-          AIGS  
-Canada
-        </div>
-      </div>
-
-      {/* Circle 2: Top Right - CodeBlossom */}
+      {/* Circle 2: Top - CodeBlossom */}
       <div className="venn-circle circle-2">
         <div className="venn-label">
           Code  
@@ -36,8 +28,8 @@ India
       <style>{`
         .venn-wrapper {
           position: relative;
-          width: 380px;
-          height: 360px;
+          width: 240px;  /* Narrower */
+          height: 340px; /* Taller for vertical stacking */
           margin: 1rem auto;
           display: flex;
           justify-content: center;
@@ -70,25 +62,17 @@ India
           letter-spacing: 1px;
         }
 
-        /* --- Circle 1: AIGS (Blue) --- */
-        .circle-1 {
-          top: 0;
-          left: 20px;
-          background: rgba(59, 130, 246, 0.15);
-          border: 2px solid #3b82f6;
-          box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
-        }
-
-        /* --- Circle 2: CodeBlossom (Pink) --- */
+        /* --- Circle 2: CodeBlossom (Pink) - TOP --- */
         .circle-2 {
           top: 0;
-          right: 20px;
+          left: 50%;
+          transform: translateX(-50%);
           background: rgba(236, 72, 153, 0.15);
           border: 2px solid #ec4899;
           box-shadow: 0 0 30px rgba(236, 72, 153, 0.2);
         }
 
-        /* --- Circle 3: HasGeek (Green) --- */
+        /* --- Circle 3: HasGeek (Green) - BOTTOM --- */
         .circle-3 {
           bottom: 0;
           left: 50%;
@@ -101,7 +85,7 @@ India
         /* --- Center Label --- */
         .center-intersection {
           position: absolute;
-          top: 45%;
+          top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
           z-index: 20;
@@ -127,16 +111,14 @@ India
         }
         .venn-wrapper .venn-circle:hover {
           opacity: 1;
-          transform: scale(1.05);
-          z-index: 15;
-        }
-        .venn-wrapper .circle-3:hover {
+          /* Maintain centering while scaling */
           transform: translateX(-50%) scale(1.05);
+          z-index: 15;
         }
 
         @media (max-width: 600px) {
           .venn-wrapper {
-            transform: scale(0.65);
+            transform: scale(0.75);
             margin: 0 auto;
           }
         }

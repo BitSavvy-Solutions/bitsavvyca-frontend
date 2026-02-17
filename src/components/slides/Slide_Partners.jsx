@@ -19,27 +19,7 @@ export default function Slide_Partners(props) {
         {/* 2. The Data Grid */}
         <div className="partners-grid">
           
-          {/* AIGS - Now a Link */}
-          <a 
-            href="https://aigs.ca" 
-            target="_blank" 
-            rel="noreferrer" 
-            className="partner-card blue"
-          >
-            <div className="card-header">
-              <h3>AIGS Canada</h3>
-              <span className="metric">1,000+</span>
-            </div>
-            <div className="card-role">
-              Crowdsourcing   
-<strong>ETHICS</strong>
-            </div>
-            <p className="card-desc">
-              A non-partisan community ensuring safe AI outcomes.
-            </p>
-          </a>
-
-          {/* HasGeek - Now a Link */}
+          {/* HasGeek */}
           <a 
             href="https://hasgeek.com" 
             target="_blank" 
@@ -59,7 +39,7 @@ export default function Slide_Partners(props) {
             </p>
           </a>
 
-          {/* CodeBlossom - Now a Link */}
+          {/* CodeBlossom */}
           <a 
             href="https://code-blossom.com" 
             target="_blank" 
@@ -88,7 +68,7 @@ export default function Slide_Partners(props) {
       <style>{`
         .partners-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr 1fr;
+          grid-template-columns: 1fr 1fr; /* Changed to 2 columns */
           gap: 1rem;
           width: 100%;
           margin-top: 10px;
@@ -118,9 +98,6 @@ export default function Slide_Partners(props) {
         }
 
         /* Color Themes */
-        .partner-card.blue { border-top: 3px solid #3b82f6; }
-        .partner-card.blue .metric { color: #3b82f6; }
-        
         .partner-card.green { border-top: 3px solid #22c55e; }
         .partner-card.green .metric { color: #22c55e; }
 
