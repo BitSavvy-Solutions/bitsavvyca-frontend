@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom'; // 1. Import Link
 import Logo from './Logo';
 
 const SlideLayout = ({ title, subtitle, children, slideNum, totalSlides }) => {
@@ -6,7 +7,11 @@ const SlideLayout = ({ title, subtitle, children, slideNum, totalSlides }) => {
     <div className="slide-container">
       {/* Header */}
       <div className="slide-header">
-        <Logo size="small" />
+        
+        {/* 2. Wrap Logo in Link to redirect to Home */}
+        <Link to="/" style={{ textDecoration: 'none', display: 'block' }} title="Back to Home">
+           <Logo size="small" className="clickable-logo" />
+        </Link>
         
         <div className="slide-meta">
           <span style={{ color: '#666', fontFamily: 'monospace' }}>

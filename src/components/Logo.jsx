@@ -1,6 +1,7 @@
 import React from 'react';
 
-const LOGO_URL = "https://media.licdn.com/dms/image/v2/D4E0BAQH1EcGqHpN4uw/company-logo_200_200/B4EZros5xfIoAI-/0/1764840676800?e=2147483647&v=beta&t=L5ZmvwZYkoxZgYoS-wuojhBSp0R9oP7hEBWr_p4c40U";
+// Point to the file in the public folder
+const LOGO_URL = "/logo.png"; 
 
 export default function Logo({ size = 'small', className = '' }) {
   // Define sizes
@@ -9,10 +10,11 @@ export default function Logo({ size = 'small', className = '' }) {
   const styles = {
     width: dimensions,
     height: dimensions,
-    borderRadius: '50%', // Circular
-    border: '2px solid rgba(255, 255, 255, 0.2)', // Subtle border
+    borderRadius: '50%', 
+    border: '2px solid rgba(255, 255, 255, 0.2)', 
     objectFit: 'cover',
-    display: 'block'
+    display: 'block',
+    transition: 'transform 0.2s ease, border-color 0.2s ease' // Add smooth transition
   };
 
   return (
