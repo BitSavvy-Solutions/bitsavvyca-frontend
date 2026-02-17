@@ -14,7 +14,7 @@ export default function Slide_BusinessModel(props) {
               <span className="card-title">Custom Dev</span>
               <span className="badge green">ACTIVE</span>
             </div>
-            <div className="card-metric">$13,280</div>
+            <div className="card-metric">AI and Web Solutions</div>
             <div className="card-desc">
               50% Margin flows to funnel.
             </div>

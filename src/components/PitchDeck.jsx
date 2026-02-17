@@ -8,11 +8,11 @@ import Slide5 from './slides/Slide_Traction';
 import Slide6 from './slides/Slide_BusinessModel';
 import Slide7 from './slides/Slide_Milestones';
 import Slide8 from './slides/Slide_Vision';
-import SlidePartners from './slides/Slide_Partners'; 
+// import SlidePartners from './slides/Slide_Partners'; 
 
 const SLIDES = [
     { id: 'intro',          Component: Slide1,          title: "Intro" },
-    { id: 'ecosystem',      Component: SlidePartners,   title: "Ecosystem" },
+    // { id: 'ecosystem',      Component: SlidePartners,   title: "Ecosystem" },
     { id: 'problem',        Component: Slide2,          title: "The Problem" },
     { id: 'solution',       Component: Slide3,          title: "The Solution" },
     { id: 'business-model', Component: Slide6,          title: "Business Model" },
