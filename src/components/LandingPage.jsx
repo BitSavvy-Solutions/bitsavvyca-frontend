@@ -36,7 +36,7 @@ export default function LandingPage() {
         </a>
 
         <Link to="/pitch">
-          <button className="primary-btn">View Our Pitch</button>
+          <button className="primary-btn">Our Pitch to Global Community</button>
         </Link>
       </div>
     </div>
