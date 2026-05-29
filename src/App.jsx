@@ -1,21 +1,30 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import LandingPage from './components/LandingPage';
-import PitchDeck from './components/PitchDeck';
+import React, { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Sample from './pages/sample';
 import './App.css';
 
-function App() {
+export default function App() {
+  const [theme, setTheme] = useState('dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <Routes>
-      {/* The Home Page */}
-      <Route path="/" element={<LandingPage />} />
-      
-      {/* 
-         The Pitch Deck 
-         We use "/*" so it matches /pitch, /pitch/intro, /pitch/vision, etc.
-      */}
-      <Route path="/pitch/*" element={<PitchDeck />} />
-    </Routes>
+    <div className="app-container">
+      <Header theme={theme} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/sample" element={<Sample />} />
+      </Routes>
+      <Footer theme={theme} toggleTheme={toggleTheme} />
+    </div>
   );
 }
-
-export default App;

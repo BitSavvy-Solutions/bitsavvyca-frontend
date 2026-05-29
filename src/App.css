@@ -1,489 +1,491 @@
-:root {
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  /* Dark Theme Variables */
-  --bg-color: #0d0d0d;       
-  --card-bg: #161616;        
-  --text-primary: #ededed;   
-  --text-secondary: #888888; 
-  --accent-color: #3b82f6;   
-  --border-color: #333333;
-
-  color-scheme: dark;
-  color: var(--text-primary);
-  background-color: var(--bg-color);
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  justify-content: center;
-  min-width: 320px;
-  min-height: 100vh;
-  background-color: var(--bg-color);
-}
-
-h1, h2, h3 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-
-button {
-  border-radius: 6px;
-  border: 1px solid var(--border-color);
-  padding: 0.6em 1.2em;
-  font-size: 0.9em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: var(--card-bg);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-button:hover {
-  border-color: var(--accent-color);
-  color: white;
-}
-
-#root {
-  width: 100%;
-  max-width: 100%; 
-  margin: 0;
-  padding: 1rem;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-/* --- LANDING PAGE --- */
-.landing-container {
+.app-container {
   display: flex;
   flex-direction: column;
+  height: 100vh; /* Forces app to viewport height */
+  overflow-y: auto; /* Makes the whole page the scroll container */
+  scroll-snap-type: y mandatory; /* Snaps sections and footer */
+  scroll-behavior: smooth;
+}
+
+/* --- HEADER --- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  padding: 0 4rem;
+  box-sizing: border-box;
+  background: var(--header-bg);
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.nav-item {
+  font-size: 0.95rem;
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 400;
+}
+
+.nav-item:hover, .dropdown:hover .nav-item {
+  color: var(--nav-text-hover);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 20px);
+  left: -20px;
+  min-width: 280px;
+  background: var(--dropdown-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  z-index: 101;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.dropdown-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  padding: 0.5px;
+  background: linear-gradient(180deg, var(--dropdown-border-top) 0%, var(--dropdown-border-bottom) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dropdown::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.dropdown-item {
+  padding: 1rem 1.5rem;
+  display: block;
+  transition: background 0.2s;
+  color: var(--text-color);
+}
+
+.dropdown-item:hover {
+  background-color: rgba(136, 136, 136, 0.1);
+}
+
+.dropdown-item h3 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+.dropdown-item p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  background: var(--bg-color);
+  padding: 2rem;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border-color);
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+.mobile-nav.open { display: flex; gap: 1.5rem; }
+
+.mobile-nav-item {
+  font-size: 1.2rem;
+  color: var(--nav-text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+.mobile-accordion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-left: 1rem;
+  margin-top: 0.5rem;
+  border-left: 1px solid var(--border-color);
+}
+
+.mobile-accordion-content .dropdown-item {
+  padding: 0.5rem 0;
+}
+
+/* --- HERO SECTION (Manifesto) --- */
+.hero-section {
+  flex: 0 0 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  height: 80vh;
-  animation: fadeIn 1s ease-in;
+  align-items: center;
+  text-align: center;
+  padding: 80px 4rem 0 4rem; 
+  box-sizing: border-box;
+
+  /* NEW: Dot Grid Background */
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* NEW: Interactive Spotlight Overlay */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+    rgba(59, 130, 246, 0.25) 0%,
+    transparent 400px
+  );
+  pointer-events: none; /* Ensures you can still click/select text underneath */
+  z-index: 0;
+}
+
+/* NEW: Keeps text above the spotlight */
+.hero-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-title {
-  font-size: 3.5rem;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(to right, #fff, #888);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
 }
 
-.hero-subtitle {
-  font-size: 1.2rem;
-  color: var(--text-secondary);
-  margin-bottom: 3rem;
-}
-
-/* --- PITCH DECK LAYOUT (Grid System) --- */
-.pitch-layout {
+/* --- HOME PAGE LAYOUT --- */
+.page-body {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  width: 100%;
-  max-width: 1600px; 
-  margin: 0 auto;
-  min-height: 90vh;
+  align-items: flex-start; 
+  padding: 0 4rem; /* Removed vertical padding */
+  gap: 4rem;
+  flex: 1 0 auto; 
 }
 
-/* --- SIDE NAVIGATION CARDS (Desktop) --- */
-.nav-area {
+.home-sidebar {
+  width: 200px;
+  position: sticky;
+  top: calc(50vh - 60px);
+  margin-top: calc(50vh - 60px);
+  height: max-content; 
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.home-sidebar-link {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.home-sidebar-link.active { 
+  color: var(--text-color); 
+  font-weight: 700; 
+}
+
+.main-content {
   flex: 1;
+  max-width: 900px;
+}
+
+.section {
+  height: 100vh; /* Forces every section to be exactly one screen tall */
+  scroll-snap-align: start; /* Snaps perfectly to the top of the screen */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centers your text/content vertically in the screen */
+  padding-top: 80px; /* Pushes content down so the fixed header doesn't cover it */
+  box-sizing: border-box;
+}
+
+.section-title { font-size: 2.8rem; margin-bottom: 2rem; }
+
+/* --- section: MANIFESTO CTA BUTTONS --- */
+.manifesto-ctas {
   display: flex;
   justify-content: center;
-  display: none; /* Hidden by default */
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap; /* Ensures they stack nicely on very small screens */
 }
 
-/* 
-   STATE 1: DESKTOP 
-   Only show side navs if screen is LARGER than 1024px 
-*/
-@media (min-width: 1025px) {
-  .nav-area {
-    display: flex;
-  }
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
-.nav-btn {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+/* Solid Blue Button */
+.btn-primary {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Outlined Blue Button */
+.btn-secondary {
+  background-color: transparent;
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(59, 130, 246, 0.1); /* Subtle blue tint on hover */
+}
+
+/* --- ICONS & CARDS --- */
+
+/* Adaptive SVG Icons */
+.theme-icon {
+  width: 24px;
+  height: 24px;
+  filter: var(--icon-filter); /* Pulls from index.css */
+}
+
+/* Principle Card Left-Column Alignment */
+.principle-icon-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pow-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.product-card {
+  background-color: transparent;
+  border-radius: 8px;
   padding: 1.5rem;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   display: flex;
   align-items: center;
   gap: 1rem;
+  position: relative;
+}
+
+/* Advanced CSS Mask for Gradient Border on Product Cards */
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  padding: 1px; /* 1px stroke weight */
+  background: linear-gradient(180deg, var(--card-border-top) 0%, var(--card-border-bottom) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* --- FOOTER --- */
+.footer {
   width: 100%;
-  max-width: 220px;
-  color: var(--text-secondary);
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.nav-area.right .nav-btn {
-  text-align: right;
-  flex-direction: row;
-  justify-content: flex-end;
-}
-
-.nav-btn:hover {
-  border-color: var(--accent-color);
-  background-color: #1a1a1a;
-  color: var(--text-primary);
-  transform: translateY(-4px);
-  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.1);
-}
-
-.nav-arrow {
-  font-size: 2.5rem;
-  font-weight: 300;
-  line-height: 1;
-  color: var(--accent-color);
-}
-
-.nav-label {
+  height: 100vh; /* Makes the footer a full-screen slide */
+  box-sizing: border-box;
+  padding: 0 4rem;
   display: flex;
   flex-direction: column;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.nav-sub {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  color: #555;
-  font-weight: 400;
-  margin-bottom: 4px;
-}
-
-.nav-btn.finish {
-  border-color: var(--accent-color);
-}
-.nav-btn.finish .nav-label {
-  color: var(--accent-color);
-}
-
-/* --- MAIN DECK CARD --- */
-.deck-wrapper {
-  flex: 2; 
-  width: 100%;
-  max-width: 900px; 
-  min-height: 600px; 
-  height: auto;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 3rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  justify-content: center; /* Centers the footer content in the screen */
+  background-color: var(--bg-color);
+  scroll-snap-align: start; /* Snaps perfectly into view */
+  flex-shrink: 0;
   position: relative;
   z-index: 10;
 }
 
-/* --- SLIDE CONTENT --- */
-.slide-container {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.slide-header {
+.footer-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #333;
-  padding-bottom: 1rem;
-  margin-bottom: 2rem;
-}
-
-.slide-title {
-  font-size: 2.5rem;
-  color: var(--text-primary);
-  line-height: 1.1;
-  margin-bottom: 0.5rem;
-}
-
-.slide-subtitle {
-  font-size: 1.2rem;
-  color: var(--accent-color);
-  margin-bottom: 2rem;
-  font-weight: 400;
-}
-
-.slide-content-wrapper {
-  font-size: 1.1rem;
-  color: #ccc;
-  line-height: 1.6;
-  text-align: left;
-  margin-bottom: 2rem; 
-}
-
-/* --- DESKTOP TIMELINE FOOTER --- */
-.deck-footer {
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid #333;
-  display: flex;
-  justify-content: center;
-}
-
-.timeline-container {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   width: 100%;
-  padding: 0 15px;
-  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto 4rem auto; /* Centers the max-width and adds bottom spacing */
 }
 
-.timeline-line {
-  position: absolute;
-  top: 6px;
-  left: 30px;
-  right: 30px;
-  height: 2px;
-  background: #333;
-  z-index: 0;
+.footer-links {
+  display: flex;
+  gap: 8rem; /* Matches the wide spacing in your Figma design */
 }
 
-.timeline-step {
-  position: relative;
-  z-index: 1;
+.footer-col {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  flex: 1;
-  transition: all 0.3s ease;
+  gap: 1.2rem;
 }
 
-.step-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background-color: var(--card-bg);
-  border: 2px solid #333;
-  margin-bottom: 15px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 0 5px var(--card-bg);
-}
-
-.step-label {
-  font-size: 0.7rem;
-  text-align: center;
-  line-height: 1.2;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-/* Timeline States */
-.timeline-step.past .step-dot {
-  background-color: var(--accent-color);
-  border-color: var(--accent-color);
-  opacity: 0.6;
-}
-.timeline-step.past .step-label { color: #666; }
-
-.timeline-step.active .step-dot {
-  background-color: var(--accent-color);
-  border-color: var(--accent-color);
-  transform: scale(1.3);
-  box-shadow: 0 0 0 5px var(--card-bg), 0 0 15px var(--accent-color);
-}
-.timeline-step.active .step-label {
-  color: white;
+.footer-col h3 { 
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem; 
   font-weight: 700;
-  transform: translateY(2px);
+  margin-bottom: 0.5rem; 
+  color: var(--text-color);
 }
 
-.timeline-step.future .step-dot {
-  background-color: var(--card-bg);
-  border-color: #444;
-}
-.timeline-step.future .step-label { color: #333; }
-
-
-/* --- UTILITIES --- */
-.bullet-list {
-  list-style: none;
-  padding: 0;
-}
-.bullet-list li {
-  margin-bottom: 1.5rem;
-  padding-left: 1.5rem;
-  border-left: 2px solid #333;
-}
-.bullet-list li strong {
-  color: white;
-  display: block;
-  margin-bottom: 0.25rem;
+.footer-col a { 
+  color: var(--nav-text); 
+  font-size: 0.95rem; 
+  transition: color 0.2s ease;
 }
 
-.highlight {
-  color: var(--accent-color);
-  font-weight: bold;
+.footer-col a:hover { 
+  color: var(--text-color); 
 }
 
-.comp-table {
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
-}
-.comp-table th {
-  text-align: left;
-  color: var(--text-secondary);
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem;
+  color: var(--nav-text);
   font-size: 0.9rem;
-  border-bottom: 1px solid var(--border-color);
-  padding: 10px;
-}
-.comp-table td {
-  padding: 15px 10px;
-  border-bottom: 1px solid #222;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.footer-bottom-links { 
+  display: flex; 
+  gap: 2rem; 
 }
 
-/* --- MOBILE NAVIGATION BAR (Hidden on Desktop) --- */
-.mobile-nav-area {
-  display: none;
+.footer-bottom-links a {
+  color: var(--nav-text);
+  transition: color 0.2s ease;
 }
 
-/* 
-   STATE 2: MOBILE / TABLET 
-   Triggered immediately when screen is 1024px or smaller.
-   This removes the intermediate "wide" state.
-*/
+.footer-bottom-links a:hover {
+  color: var(--text-color);
+}
+
+/* Responsive */
 @media (max-width: 1024px) {
+  /* Header */
+  .header { padding: 0 2rem; }
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
   
-  /* 1. Remove the "Card" look completely */
-  .deck-wrapper {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    min-height: auto;
-    margin-bottom: 80px; /* Space for the fixed bottom bar */
+  /* Layout */
+  .hero-section { padding: 80px 2rem 0 2rem; }
+  .hero-title { font-size: 2.5rem; }
+  .page-body { 
+    flex-direction: column; 
+    padding: 2rem; 
+    gap: 2rem; 
   }
-
-  /* 2. Ensure full width */
-  .pitch-layout {
-    display: block; /* Stack vertically */
-    padding: 1rem;
-    width: 100%;
-    box-sizing: border-box;
-    gap: 0;
-  }
-
-  /* 3. Typography adjustments */
-  .slide-title {
-    font-size: 2rem;
-    margin-top: 1rem;
-  }
+  .home-sidebar { display: none; }
   
-  .slide-subtitle {
-    font-size: 1rem;
-    margin-bottom: 1.5rem;
+  /* Sections */
+  .section { 
+    min-height: auto; /* Removes forced full height on mobile */
+    padding-top: 2rem;
+    margin-bottom: 4rem;
   }
-
-  /* 4. Hide Desktop Timeline & Side Navs */
-  .deck-footer {
-    display: none; 
+  .section-title { font-size: 1.5rem; }
+  
+  .pow-grid { grid-template-columns: 1fr; }
+  
+  /* Footer */
+  .footer {
+    height: auto; /* Let it flow naturally on mobile */
+    min-height: 100vh;
+    padding: 6rem 2rem 2rem 2rem;
+    justify-content: flex-start;
   }
-  .nav-area {
-    display: none;
+  .footer-top { 
+    flex-direction: column; 
+    gap: 3rem; 
   }
-
-  /* 5. Show Mobile Bottom Nav */
-  .mobile-nav-area {
-    display: flex;
-    justify-content: space-between;
+  .footer-links { 
+    flex-direction: column; 
+    gap: 2rem; 
+  }
+  .footer-top > .footer-col:last-child {
+    align-items: flex-start !important;
+  }
+  .footer-bottom { 
+    flex-direction: column; 
+    gap: 1rem; 
+    text-align: center; 
     align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: rgba(13, 13, 13, 0.95); /* Semi-transparent black */
-    backdrop-filter: blur(10px);
-    border-top: 1px solid #333;
-    padding: 0.8rem;
-    box-sizing: border-box;
-    z-index: 100;
-    gap: 1rem;
-  }
-
-  .mobile-btn {
-    background: #222;
-    border: 1px solid #444;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    flex: 1;
-    max-width: 50%;
-    cursor: pointer;
-    
-    /* Flex layout for stacking text */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 50px;
-  }
-
-  .mobile-btn:disabled {
-    opacity: 0.3;
-    border-color: #333;
-    background: transparent;
-  }
-
-  .mobile-btn.primary {
-    background: var(--accent-color);
-    border-color: var(--accent-color);
-    color: white;
-  }
-
-  /* New styles for the text inside buttons */
-  .mobile-nav-sub {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    opacity: 0.8;
-    font-weight: 400;
-    line-height: 1;
-    margin-bottom: 2px;
-  }
-
-  .mobile-nav-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%; /* Ensures long titles don't break layout */
-  }
-
-  /* 6. Utility to stack 3-column grids vertically */
-  .responsive-grid {
-    grid-template-columns: 1fr !important;
   }
 }
