@@ -124,7 +124,7 @@ export default function Home() {
     Infrastructure</span>
                     </div>
                 }
-                description="We are not beholden to outside investors or corporate data-brokers. We are a self-funded engineering team focused on building reliable tools that last."
+                description="We are not beholden to outside investors or corporate data-brokers. We are a self-funded engineering team focused on building reliable tools for the community that last."
                 />
             </div>
             </Section>
