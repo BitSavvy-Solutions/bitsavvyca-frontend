@@ -12,7 +12,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* --- HEADER (UNTOUCHED) --- */
+/* --- HEADER --- */
 .header {
   position: fixed;
   top: 0;
@@ -80,7 +80,7 @@ html {
   inset: 0;
   border-radius: 8px;
   padding: 0.5px;
-  background: linear-gradient(180deg, #5B5B5B 0%, #1E1E1E 100%);
+  background: linear-gradient(180deg, var(--dropdown-border-top) 0%, var(--dropdown-border-bottom) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -163,6 +163,56 @@ html {
   padding: 0.5rem 0;
 }
 
+/* --- HERO SECTION (Manifesto) --- */
+.hero-section {
+  flex: 0 0 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 4rem 0 4rem; 
+  box-sizing: border-box;
+
+  /* NEW: Dot Grid Background */
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* NEW: Interactive Spotlight Overlay */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+    rgba(59, 130, 246, 0.25) 0%,
+    transparent 400px
+  );
+  pointer-events: none; /* Ensures you can still click/select text underneath */
+  z-index: 0;
+}
+
+/* NEW: Keeps text above the spotlight */
+.hero-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+
 /* --- HOME PAGE LAYOUT --- */
 .page-body {
   display: flex;
@@ -175,8 +225,8 @@ html {
 .home-sidebar {
   width: 200px;
   position: sticky;
-  top: 50vh; /* Pushes it to the middle of the screen */
-  transform: translateY(-50%); /* Centers it perfectly on the Y axis */
+  top: calc(50vh - 60px);
+  margin-top: calc(50vh - 60px);
   height: max-content; 
   display: flex;
   flex-direction: column;
@@ -198,7 +248,6 @@ html {
 .main-content {
   flex: 1;
   max-width: 900px;
-  /* Removed internal scrolling so the whole page scrolls together */
 }
 
 .section {
@@ -211,11 +260,12 @@ html {
   box-sizing: border-box;
 }
 
-.section-title { font-size: 3rem; margin-bottom: 2rem; }
+.section-title { font-size: 2.8rem; margin-bottom: 2rem; }
 
 /* --- section: MANIFESTO CTA BUTTONS --- */
 .manifesto-ctas {
   display: flex;
+  justify-content: center;
   gap: 1rem;
   margin-top: 2.5rem;
   flex-wrap: wrap; /* Ensures they stack nicely on very small screens */
@@ -257,6 +307,26 @@ html {
   background-color: rgba(59, 130, 246, 0.1); /* Subtle blue tint on hover */
 }
 
+/* --- ICONS & CARDS --- */
+
+/* Adaptive SVG Icons */
+.theme-icon {
+  width: 24px;
+  height: 24px;
+  filter: var(--icon-filter); /* Pulls from index.css */
+}
+
+/* Principle Card Left-Column Alignment */
+.principle-icon-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .pow-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -266,12 +336,26 @@ html {
 
 .product-card {
   background-color: transparent;
-  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 1.5rem;
   display: flex;
   align-items: center;
   gap: 1rem;
+  position: relative;
+}
+
+/* Advanced CSS Mask for Gradient Border on Product Cards */
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  padding: 1px; /* 1px stroke weight */
+  background: linear-gradient(180deg, var(--card-border-top) 0%, var(--card-border-bottom) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* --- FOOTER --- */
@@ -361,6 +445,8 @@ html {
   .mobile-menu-btn { display: block; }
   
   /* Layout */
+  .hero-section { padding: 80px 2rem 0 2rem; }
+  .hero-title { font-size: 2.5rem; }
   .page-body { 
     flex-direction: column; 
     padding: 2rem; 
@@ -374,6 +460,7 @@ html {
     padding-top: 2rem;
     margin-bottom: 4rem;
   }
+  .section-title { font-size: 1.5rem; }
   
   .pow-grid { grid-template-columns: 1fr; }
   

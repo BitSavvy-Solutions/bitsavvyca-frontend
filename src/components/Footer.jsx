@@ -8,21 +8,21 @@ export default function Footer({ theme, toggleTheme }) {
         <div className="footer-links">
           <div className="footer-col">
             <h3>Start Here</h3>
-            <a href="#">Docs</a>
-            <a href="#">Roadmap</a>
-            <a href="#">Changelog</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" >Docs</a>
+            {/* <a href="#" target="_blank" rel="noopener noreferrer" >Roadmap</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" >Changelog</a> */}
           </div>
           <div className="footer-col">
             <h3>Build</h3>
-            <a href="#">AIDA</a>
-            <a href="#">AI Tutor</a>
-            <a href="#">Deepmask</a>
+            <a href="https://aida.iverse.space/" target="_blank" rel="noopener noreferrer" >AIDA</a>
+            <a href="https://staging-aitut.iverse.space/" target="_blank" rel="noopener noreferrer" >AI Tutor</a>
+            <a href="http://deepmask.ai/" target="_blank" rel="noopener noreferrer" >Deepmask</a>
           </div>
           <div className="footer-col">
             <h3>Join the Community</h3>
-            <a href="#">GitHub</a>
-            <a href="#">LinkedIn</a>
-            <a href="#">Community</a>
+            <a href="https://github.com/BitSavvy-Solutions" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/company/bitsavvysolutions" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.instagram.com/bitsavvy_solutions/" target="_blank" rel="noopener noreferrer">Instagram</a>
           </div>
         </div>
         
@@ -39,7 +39,7 @@ export default function Footer({ theme, toggleTheme }) {
 
       {/* The Missing Bottom Row */}
       <div className="footer-bottom">
-        <div>© BitSavvy Solutions · All rights reserved {new Date().getFullYear()}</div>
+        <div>© BitSavvy Solutions Ltd · All rights reserved {new Date().getFullYear()}</div>
         <div className="footer-bottom-links">
           <a href="#">Terms</a>
           <a href="#">Privacy</a>

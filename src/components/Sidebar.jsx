@@ -2,10 +2,9 @@ import React from 'react';
 
 export default function Sidebar({ activeSection, onNavClick }) {
   const navItems = [
-    { id: 'manifesto', label: 'Manifesto' },
     { id: 'principles', label: 'Principles' },
-    { id: 'pow', label: 'P.O.W' },
-    { id: 'architecture', label: 'Architecture' },
+    { id: 'pow', label: 'Proof of Work' },
+    // { id: 'architecture', label: 'Architecture' },
   ];
 
   return (

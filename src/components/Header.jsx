@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 export default function Header({ theme }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState(null);
+  const [isMobileScreen, setIsMobileScreen] = useState(false);
   
   // Mobile Accordion States
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
@@ -35,15 +36,15 @@ export default function Header({ theme }) {
             Products {hoveredNav === 'products' ? '-' : '+'}
           </span>
           <div className="dropdown-content">
-            <Link to="#aida" className="dropdown-item">
+            <Link to="https://aida.iverse.space/" target="_blank" rel="noopener noreferrer" className="dropdown-item">
               <h3>AIDA</h3>
               <p>Open-source, multi-model AI agent</p>
             </Link>
-            <Link to="#tutor" className="dropdown-item">
+            <Link to="https://beta-aitut.iverse.space/" target="_blank" rel="noopener noreferrer" className="dropdown-item">
               <h3>AI Tutor</h3>
               <p>Lightweight tech infrastructure, powered by AI</p>
             </Link>
-            <Link to="#deepmask" className="dropdown-item">
+            <Link to="http://deepmask.ai/" target="_blank" rel="noopener noreferrer" className="dropdown-item">
               <h3>Deepmask</h3>
               <p>AI-generated virtual personas</p>
             </Link>
@@ -59,19 +60,19 @@ export default function Header({ theme }) {
             Resources {hoveredNav === 'resources' ? '-' : '+'}
           </span>
           <div className="dropdown-content">
-            <Link to="#docs" className="dropdown-item">
+            <Link to="#docs" target="_blank" rel="noopener noreferrer" className="dropdown-item">
               <h3>Docs</h3>
               <p>BitSavvy documentation</p>
             </Link>
-            <Link to="#roadmap" className="dropdown-item">
+            {/* <Link to="#roadmap" target="_blank" rel="noopener noreferrer" className="dropdown-item">
               <h3>Roadmap</h3>
               <p>Upcoming & future plans</p>
-            </Link>
+            </Link> */}
           </div>
         </div>
 
-        <Link to="#contributors" className="nav-item">Contributors</Link>
-        <Link to="#contact" className="nav-item">Contact</Link>
+        {/* <Link to="#contributors" className="nav-item">Contributors</Link> */}
+        <a href="mailto:office@bitsavvy.space" className="nav-item">Contact</a>
       </nav>
 
       {/* Mobile Burger Button */}
@@ -89,15 +90,15 @@ export default function Header({ theme }) {
           </div>
           {mobileProductsOpen && (
             <div className="mobile-accordion-content">
-              <Link to="#aida" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
+              <Link to="https://aida.iverse.space/" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
                 <h3>AIDA</h3>
                 <p>Open-source, multi-model AI agent</p>
               </Link>
-              <Link to="#tutor" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
+              <Link to="https://beta-aitut.iverse.space/" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
                 <h3>AI Tutor</h3>
                 <p>Lightweight tech infrastructure</p>
               </Link>
-              <Link to="#deepmask" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
+              <Link to="http://deepmask.ai/" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
                 <h3>Deepmask</h3>
                 <p>AI-generated virtual personas</p>
               </Link>
@@ -112,19 +113,19 @@ export default function Header({ theme }) {
           </div>
           {mobileResourcesOpen && (
             <div className="mobile-accordion-content">
-              <Link to="#docs" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
+              <Link to="#docs" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
                 <h3>Docs</h3>
                 <p>BitSavvy documentation</p>
               </Link>
-              <Link to="#roadmap" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
+              {/* <Link to="#roadmap" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={() => setIsMobileOpen(false)}>
                 <h3>Roadmap</h3>
                 <p>Upcoming & future plans</p>
-              </Link>
+              </Link> */}
             </div>
           )}
         </div>
 
-        <Link to="#contributors" className="mobile-nav-item" onClick={() => setIsMobileOpen(false)}>Contributors</Link>
+        {/* <Link to="#contributors" className="mobile-nav-item" onClick={() => setIsMobileOpen(false)}>Contributors</Link> */}
         <Link to="#contact" className="mobile-nav-item" onClick={() => setIsMobileOpen(false)}>Contact</Link>
       </div>
     </header>
