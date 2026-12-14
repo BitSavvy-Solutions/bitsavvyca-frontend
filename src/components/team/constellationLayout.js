@@ -1,9 +1,14 @@
-import { projectsOf, shortHash } from '../../data/team';
+import { projectsOf } from '../../data/team';
 
 // Deterministic pseudo-random number in [0, 1) from a string, so the layout is identical on every load.
 const seeded = (text) => {
+  // Turn the text into a number (FNV-1a hash).
+  let h = 0x811c9dc5;
+  for (const ch of text) {
+    h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193);
+  }
+  h >>>= 4;
   // Extra bit-mixing so similar inputs ("sx1", "sx2"…) don't give similar outputs.
-  let h = parseInt(shortHash(text), 16);
   h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
   h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
   return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
