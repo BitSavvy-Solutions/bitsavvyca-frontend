@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Sun, Moon } from 'lucide-react';
 
 export default function Footer({ theme, toggleTheme }) {
@@ -20,6 +21,7 @@ export default function Footer({ theme, toggleTheme }) {
           </div>
           <div className="footer-col">
             <h3>Join the Community</h3>
+            <Link to="/team">Team</Link>
             <a href="https://github.com/BitSavvy-Solutions" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/company/bitsavvysolutions" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://www.instagram.com/bitsavvy_solutions/" target="_blank" rel="noopener noreferrer">Instagram</a>

@@ -1,0 +1,270 @@
+/* ============ TERMINAL HERO (TeamHero) ============ */
+.repo-hero {
+  position: relative;
+  margin: 0 -4rem 2.5rem -4rem;
+  padding: 3rem 4rem;
+  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+
+.repo-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 30%) var(--mouse-y, 50%), rgba(59, 130, 246, 0.22) 0%, transparent 380px);
+  pointer-events: none;
+}
+
+.repo-window {
+  position: relative;
+  max-width: 720px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-color);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.repo-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--card-bg);
+}
+
+.repo-window-bar span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--border-color);
+}
+
+.repo-window-bar code {
+  margin-left: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.repo-window-body { padding: 2rem 2rem 2.25rem; }
+
+.repo-prompt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--t-green);
+  margin: 0 0 1rem;
+}
+
+.repo-title { font-size: 2.6rem; line-height: 1.15; margin-bottom: 1.25rem; }
+
+.repo-cursor {
+  color: var(--cta-color);
+  animation: repo-blink 1s steps(1) infinite;
+}
+
+@keyframes repo-blink { 50% { opacity: 0; } }
+
+.repo-stats { margin: 0; color: var(--text-muted); }
+.repo-stats strong { color: var(--text-color); font-family: 'JetBrains Mono', monospace; }
+
+/* ============ CONSTELLATION DESIGN ============ */
+.c-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--cta-color);
+  margin: 0 0 0.75rem;
+}
+
+.constellation {
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(59, 130, 246, 0.10) 0%, transparent 65%),
+    var(--bg-color);
+}
+
+.constellation-scroll { overflow-x: auto; }
+.constellation-svg { display: block; width: 100%; height: auto; }
+
+.c-sky circle {
+  fill: var(--text-muted);
+  opacity: 0.35;
+  animation: c-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes c-twinkle { 50% { opacity: 0.08; } }
+
+.c-link {
+  stroke: var(--border-color);
+  stroke-width: 1.2;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: c-draw 1.2s ease-out forwards;
+  transition: stroke 0.25s ease, opacity 0.25s ease, stroke-width 0.25s ease;
+}
+
+@keyframes c-draw { to { stroke-dashoffset: 0; } }
+
+.c-link.lit { stroke: var(--cta-color); stroke-width: 2; }
+.c-link.dim { opacity: 0.12; }
+
+.c-node { transition: opacity 0.25s ease; }
+.c-node.dim { opacity: 0.2; }
+.c-member, .c-join { cursor: pointer; outline: none; }
+
+.c-body { fill: var(--card-bg); stroke: var(--border-color); stroke-width: 1.5; transition: stroke 0.25s ease; }
+.c-halo { fill: rgba(59, 130, 246, 0.18); opacity: 0; transition: opacity 0.25s ease; }
+.c-member.lit .c-body, .c-member:focus-visible .c-body { stroke: var(--cta-color); stroke-width: 2.5; }
+.c-member.lit .c-halo, .c-member:focus-visible .c-halo { opacity: 1; }
+
+.c-initials {
+  fill: var(--text-color);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.c-label {
+  fill: var(--nav-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.c-member.lit .c-label { fill: var(--text-color); font-weight: 700; }
+
+.c-project .c-core { fill: var(--cta-color); }
+.c-project .c-ring {
+  fill: none;
+  stroke: var(--cta-color);
+  stroke-opacity: 0.45;
+  animation: c-pulse 3s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes c-pulse { 50% { transform: scale(1.35); stroke-opacity: 0.1; } }
+
+.c-project-label {
+  fill: var(--text-color);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.c-join circle { fill: transparent; stroke: var(--text-muted); stroke-dasharray: 4 4; }
+.c-join:hover circle, .c-join:focus-visible circle { stroke: var(--cta-color); }
+.c-join.dim { opacity: 0.2; }
+
+.constellation-info {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 280px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--dropdown-bg);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.constellation-info strong { font-size: 1rem; }
+.constellation-info .muted { color: var(--text-muted); }
+.constellation-info .hint { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+
+/* ============ NETWORK DESIGN (builds on the constellation styles) ============ */
+.network-page { --t-green: #07B807; }
+
+/* Faint "everyone pitches in" lines */
+.c-link.n-support {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  stroke-dashoffset: 0;
+  opacity: 0.22;
+  animation: n-fade 1.6s ease-out both;
+}
+.c-link.n-support.lit { stroke: var(--cta-color); stroke-width: 1.5; opacity: 0.75; }
+.c-link.n-support.dim { opacity: 0.05; }
+
+@keyframes n-fade { from { opacity: 0; } }
+
+.n-project { cursor: pointer; outline: none; }
+.n-project.lit .c-core { r: 9; }
+.n-project:focus-visible .c-ring { stroke-opacity: 1; }
+
+/* Hover / tap card */
+.n-card { gap: 0.45rem; min-width: 220px; }
+.n-card-head { display: flex; align-items: center; gap: 0.7rem; }
+.n-card-head > div { display: flex; flex-direction: column; }
+.n-card-head .member-avatar { width: 40px; height: 40px; }
+.n-card-link {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--cta-color);
+  font-size: 0.8rem;
+}
+
+/* Sections */
+.n-section { margin-top: 4rem; }
+
+/* The app container snaps (mandatory), so the "your node?" jump needs its own snap point. */
+.n-join { scroll-snap-align: start; scroll-margin-top: 110px; }
+
+.n-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.n-door {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.n-door:hover, .n-door:focus-visible { border-color: var(--cta-color); background: var(--card-bg); }
+.n-door svg:first-child { color: var(--cta-color); }
+.n-door h3 { margin: 0; }
+.n-door p { margin: 0; color: var(--text-muted); line-height: 1.6; }
+.n-door-cta { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; color: var(--cta-color); font-weight: 500; }
+
+/* Profile */
+.n-quote {
+  margin: 1.25rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--cta-color);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-sky circle, .c-project .c-ring, .repo-cursor { animation: none; }
+  .c-link { animation: none; stroke-dashoffset: 0; }
+  .c-link.n-support { animation: none; }
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 1024px) {
+  .repo-hero { margin: 0 -2rem 2rem -2rem; padding: 2rem; }
+  .repo-title { font-size: 1.8rem; }
+  .repo-window-body { padding: 1.5rem; }
+  .c-label { font-size: 15px; }
+  .c-project-label { font-size: 16px; }
+  .constellation-info { position: static; max-width: none; border: none; border-top: 1px solid var(--border-color); border-radius: 0; }
+}

@@ -1,0 +1,10 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/assets/*",
+      "/team/*.{jpg,jpeg,png,webp,svg}",
+      "/*.{svg,png,jpg,jpeg,webp,ico,json,txt}"
+    ]
+  }
+}
