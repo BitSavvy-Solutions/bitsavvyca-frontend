@@ -227,7 +227,6 @@
 /* The app container snaps (mandatory), so the "your node?" jump needs its own snap point. */
 .n-join { scroll-snap-align: start; scroll-margin-top: 110px; }
 
-.n-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 .n-door {
   display: flex;
   flex-direction: column;
