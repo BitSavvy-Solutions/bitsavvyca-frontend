@@ -6,4 +6,4 @@ github: AnamFatimaN
 projects: [AIDA, AI Tutor, BitSavvy Website]
 ---
 
-I'm a frontend developer building the BitSavvy web experience, from the main website to the team pages you're reading now. I work across **AIDA**, **AI Tutor** and the **BitSavvy Website**, turning ideas into clean, fast and accessible interfaces that people enjoy using.
+Hey, I'm Anam!  Mom of two, developer by passion, and curious by nature. I swapped some of my everyday routines for coding adventures and haven't looked back! I love solving problems, exploring new tech, and turning ideas into something real. When I'm not busy with family life, you'll probably find me chasing bugs or learning something new! 
