@@ -268,3 +268,47 @@
   .c-project-label { font-size: 16px; }
   .constellation-info { position: static; max-width: none; border: none; border-top: 1px solid var(--border-color); border-radius: 0; }
 }
+
+/* --- Member "About" text (markdown from content/team/<slug>.md) --- */
+.member-bio > :first-child { margin-top: 0; }
+.member-bio > :last-child { margin-bottom: 0; }
+.member-bio p,
+.member-bio ul,
+.member-bio ol { margin: 0 0 0.75em; }
+.member-bio ul,
+.member-bio ol { padding-left: 1.25em; }
+.member-bio a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- Member profile page --- */
+.member-header {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.member-header .member-profile { padding: 2.5rem; }
+.member-header .member-avatar { background-color: var(--bg-color); }
+.member-header .btn-primary { font-family: inherit; cursor: pointer; }
+
+.member-section { margin-top: 3rem; scroll-margin-top: 110px; }
+.member-section h2 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+.booking-card { border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg); overflow: hidden; }
+.booking-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: 1.75rem 2.5rem;
+}
+.booking-intro p { margin: 0; line-height: 1.6; }
+.booking-intro .booking-note { margin-top: 0.25rem; font-size: 0.85rem; color: var(--text-muted); }
+.booking-intro .btn-primary { flex-shrink: 0; cursor: pointer; }
+.booking-frame { display: block; width: 100%; height: 960px; border: 0; background: #fff; color-scheme: light; border-top: 1px solid var(--border-color); }
+.booking-external { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.9rem; color: var(--cta-color); }
+.booking-external:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .member-header .member-profile { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 1.5rem; }
+  .booking-intro { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+}

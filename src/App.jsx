@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Sample from './pages/sample';
 import Team from './pages/Team';
+import Member from './pages/Member';
 import NotFound from './pages/NotFound';
 import ScrollToTop from './components/ScrollToTop';
 import './App.css';
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/sample" element={<Sample />} />
         <Route path="/team" element={<Team />} />
+        <Route path="/team/:slug" element={<Member />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer theme={theme} toggleTheme={toggleTheme} />
