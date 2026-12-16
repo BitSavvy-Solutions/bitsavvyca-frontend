@@ -71,7 +71,7 @@ export default function Header({ theme }) {
           </div>
         </div>
 
-        {/* <Link to="#contributors" className="nav-item">Contributors</Link> */}
+        <Link to="/team" className="nav-item">Team</Link>
         <a href="mailto:office@bitsavvy.space" className="nav-item">Contact</a>
       </nav>
 
@@ -125,7 +125,7 @@ export default function Header({ theme }) {
           )}
         </div>
 
-        {/* <Link to="#contributors" className="mobile-nav-item" onClick={() => setIsMobileOpen(false)}>Contributors</Link> */}
+        <Link to="/team" className="mobile-nav-item" onClick={() => setIsMobileOpen(false)}>Team</Link>
         <Link to="#contact" className="mobile-nav-item" onClick={() => setIsMobileOpen(false)}>Contact</Link>
       </div>
     </header>
